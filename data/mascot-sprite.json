@@ -1,0 +1,419 @@
+{
+ "image": "/mascot-sprite@2x.png",
+ "cell": 64,
+ "sheet": [
+  512,
+  320
+ ],
+ "columns": 8,
+ "rows": 5,
+ "note": "Planche a 2x : afficher chaque case en 64x64 avec background-size 512px 320px. anchor = point de la case (en px, a 1x) qui doit coincider avec la position logique de la mascotte.",
+ "frames": {
+  "N1": {
+   "col": 0,
+   "row": 0,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "N2": {
+   "col": 1,
+   "row": 0,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "NE1": {
+   "col": 2,
+   "row": 0,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "NE2": {
+   "col": 3,
+   "row": 0,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "E1": {
+   "col": 4,
+   "row": 0,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "E2": {
+   "col": 5,
+   "row": 0,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "SE1": {
+   "col": 6,
+   "row": 0,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "SE2": {
+   "col": 7,
+   "row": 0,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "S1": {
+   "col": 0,
+   "row": 1,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "S2": {
+   "col": 1,
+   "row": 1,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "SW1": {
+   "col": 2,
+   "row": 1,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "SW2": {
+   "col": 3,
+   "row": 1,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "W1": {
+   "col": 4,
+   "row": 1,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "W2": {
+   "col": 5,
+   "row": 1,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "NW1": {
+   "col": 6,
+   "row": 1,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "NW2": {
+   "col": 7,
+   "row": 1,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "idle": {
+   "col": 0,
+   "row": 2,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "alert": {
+   "col": 1,
+   "row": 2,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "tired": {
+   "col": 2,
+   "row": 2,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "coffee1": {
+   "col": 3,
+   "row": 2,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "coffee2": {
+   "col": 4,
+   "row": 2,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "glasses1": {
+   "col": 5,
+   "row": 2,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "glasses2": {
+   "col": 6,
+   "row": 2,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "glasses3": {
+   "col": 7,
+   "row": 2,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "wallN1": {
+   "col": 0,
+   "row": 3,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "wallN2": {
+   "col": 1,
+   "row": 3,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "wallS1": {
+   "col": 2,
+   "row": 3,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "wallS2": {
+   "col": 3,
+   "row": 3,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "wallE1": {
+   "col": 4,
+   "row": 3,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "wallE2": {
+   "col": 5,
+   "row": 3,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "wallW1": {
+   "col": 6,
+   "row": 3,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "wallW2": {
+   "col": 7,
+   "row": 3,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "grab1": {
+   "col": 0,
+   "row": 4,
+   "anchor": [
+    32.0,
+    5.0
+   ]
+  },
+  "grab2": {
+   "col": 1,
+   "row": 4,
+   "anchor": [
+    32.0,
+    5.0
+   ]
+  },
+  "fall1": {
+   "col": 2,
+   "row": 4,
+   "anchor": [
+    32.0,
+    32.0
+   ]
+  },
+  "fall2": {
+   "col": 3,
+   "row": 4,
+   "anchor": [
+    32.0,
+    32.0
+   ]
+  },
+  "land": {
+   "col": 4,
+   "row": 4,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "dizzy": {
+   "col": 5,
+   "row": 4,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "laptop1": {
+   "col": 6,
+   "row": 4,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  },
+  "laptop2": {
+   "col": 7,
+   "row": 4,
+   "anchor": [
+    32.0,
+    62.0
+   ]
+  }
+ },
+ "animations": {
+  "N": [
+   "N1",
+   "N2"
+  ],
+  "NE": [
+   "NE1",
+   "NE2"
+  ],
+  "E": [
+   "E1",
+   "E2"
+  ],
+  "SE": [
+   "SE1",
+   "SE2"
+  ],
+  "S": [
+   "S1",
+   "S2"
+  ],
+  "SW": [
+   "SW1",
+   "SW2"
+  ],
+  "W": [
+   "W1",
+   "W2"
+  ],
+  "NW": [
+   "NW1",
+   "NW2"
+  ],
+  "idle": [
+   "idle"
+  ],
+  "alert": [
+   "alert"
+  ],
+  "tired": [
+   "tired"
+  ],
+  "coffee": [
+   "coffee1",
+   "coffee2"
+  ],
+  "glasses": [
+   "glasses1",
+   "glasses2",
+   "glasses3"
+  ],
+  "wallN": [
+   "wallN1",
+   "wallN2"
+  ],
+  "wallS": [
+   "wallS1",
+   "wallS2"
+  ],
+  "wallE": [
+   "wallE1",
+   "wallE2"
+  ],
+  "wallW": [
+   "wallW1",
+   "wallW2"
+  ],
+  "grab": [
+   "grab1",
+   "grab2"
+  ],
+  "fall": [
+   "fall1",
+   "fall2"
+  ],
+  "land": [
+   "land"
+  ],
+  "dizzy": [
+   "dizzy"
+  ],
+  "laptop": [
+   "laptop1",
+   "laptop2"
+  ]
+ }
+}
