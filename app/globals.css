@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+/* Tokens : clair par défaut, sombre avec la classe `dark` sur <html> */
+:root {
+  --bg: #f5f5f2;
+  --paper: #ffffff;
+  --ink: #121212;
+  --muted: #5e5e59;
+  --line: #e1e1db;
+  --dot: #d2d2cb;
+  --hatch: #e4e4de;
+  --acc: #f2b705;
+  --ok: #1f9d55;
+  --wip: #d98e04;
+}
+
+.dark {
+  --bg: #0b0b0c;
+  --paper: #151516;
+  --ink: #edede9;
+  --muted: #a3a39d;
+  --line: #29292b;
+  --dot: #252527;
+  --hatch: #1e1e20;
+  --acc: #f2b705;
+  --ok: #1f9d55;
+  --wip: #d98e04;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-dot: var(--dot);
+  --color-hatch: var(--hatch);
+  --color-acc: var(--acc);
+  --color-ok: var(--ok);
+  --color-wip: var(--wip);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  /* Fond à points, sur toute la page */
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.3px);
+  background-size: 20px 20px;
+}
+
+/* Cases du graphe de contributions : niveaux 0 à 4 */
+.lv {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 2px;
+}
+
+.l0 {
+  background: var(--hatch);
+}
+
+.l1 {
+  background: color-mix(in srgb, var(--ink) 30%, var(--paper));
+}
+
+.l2 {
+  background: color-mix(in srgb, var(--ink) 55%, var(--paper));
+}
+
+.l3 {
+  background: color-mix(in srgb, var(--ink) 78%, var(--paper));
+}
+
+.l4 {
+  background: var(--ink);
+}
+
+/* Classes utilitaires */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--hatch) 0 1px,
+    transparent 1px 10px
+  );
+}
+
+/* Note manuscrite : hors colonne en desktop, au-dessus de l'élément sinon */
+.note {
+  position: static;
+  display: block;
+  width: auto;
+  margin: 0 0 6px;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.05;
+  color: var(--muted);
+  text-align: left;
+  --note-gap: 34px;
+}
+
+.note-inset {
+  --note-gap: 66px;
+}
+
+.note-curl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Sections et colonne */
+.sec {
+  position: relative;
+  scroll-margin-top: 16px;
+}
+
+@media (max-width: 680px) {
+  .col {
+    border-left: 0;
+    border-right: 0;
+  }
+}
+
+/* Focus visible sur tous les éléments interactifs */
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+/* Bannière : jour / nuit en CSS seul, selon la classe `dark` sur <html> */
+.bn .k {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.bn .win {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.bn .cl {
+  animation: drift 80s linear infinite;
+}
+
+.bn .c2 {
+  animation-duration: 110s;
+  animation-delay: -50s;
+}
+
+.bn .c3 {
+  animation-duration: 140s;
+  animation-delay: -100s;
+}
+
+.bn .ray {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 40s linear infinite;
+}
+
+.bn .pl {
+  animation: fly 18s linear infinite;
+}
+
+.bn .st {
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  animation: tw 3s ease-in-out infinite;
+}
+
+.bn .night {
+  display: none;
+}
+
+.dark .bn .night {
+  display: inline;
+}
+
+.dark .bn .sun {
+  display: none;
+}
+
+.dark .bn .win {
+  fill: var(--acc);
+  stroke: none;
+}
+
+.dark .bn .b {
+  animation: tw 7s steps(2, jump-none) infinite;
+}
+
+.dark .bn .off {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-140px);
+  }
+  to {
+    transform: translateX(900px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tw {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(-60px, 78px) rotate(-10deg);
+  }
+  45% {
+    transform: translate(330px, 30px) rotate(-2deg);
+  }
+  100% {
+    transform: translate(860px, 64px) rotate(6deg);
+  }
+}
+
+.mascot:hover {
+  transform: rotate(-5deg) scale(1.04);
+}
+
+.note-arrow {
+  display: none;
+  color: currentColor;
+  overflow: visible;
+}
+
+.note-arrow-left {
+  transform: scaleX(-1);
+  margin-left: auto;
+}
+
+@media (min-width: 1260px) {
+  .note {
+    position: absolute;
+    width: 200px;
+    margin: 0;
+    top: var(--note-top);
+    font-size: 23px;
+  }
+
+  .note-right {
+    left: calc(100% + var(--note-gap));
+  }
+
+  .note-left {
+    right: calc(100% + var(--note-gap));
+    text-align: right;
+  }
+
+  .note-arrow {
+    display: block;
+  }
+
+  .note-hide-small {
+    display: block;
+  }
+}
+
+@media (max-width: 1259.98px) {
+  .note-hide-small {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bn * {
+    animation: none !important;
+  }
+}

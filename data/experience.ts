@@ -1,0 +1,84 @@
+/** Segment de texte : brut, en gras, ou lien. */
+export type Segment = string | { strong: string } | { link: string; href: string };
+
+export type Job = {
+  initials: string;
+  title: string;
+  /** Texte gris qui suit le titre, par exemple « — alternance ». */
+  suffix?: string;
+  company: string;
+  sector?: string;
+  dates: string;
+  bullets?: Segment[][];
+  paragraph?: Segment[];
+  /** Note manuscrite hors colonne, pour cette entrée uniquement. */
+  note?: string;
+};
+
+export type Education = {
+  title: string;
+  detail: string;
+  dates: string;
+};
+
+export const jobs: Job[] = [
+  {
+    initials: "SV",
+    title: "Développeur full-stack",
+    suffix: "— alternance",
+    company: "Spider-VO",
+    sector: "pôle agence digitale, secteur automobile",
+    dates: "2024 — 2026",
+    bullets: [
+      ["Intégration en autonomie de près de 50 sites vitrines, de la maquette à la mise en ligne."],
+      [
+        "Création, à mon initiative, d'un page builder à base de composants : ",
+        { strong: "−70 % sur le temps d'intégration" },
+        ".",
+      ],
+      ["Performances optimisées : Lighthouse de 50 à 80."],
+      [
+        "Sites vitrines et premium animés avec GSAP — ",
+        { link: "agencycar.fr", href: "https://agencycar.fr" },
+        ", ",
+        { link: "boleed.fr", href: "https://boleed.fr" },
+        ", ",
+        { link: "cofia.pro", href: "https://cofia.pro" },
+        ".",
+      ],
+    ],
+  },
+  {
+    initials: "HB",
+    title: "Développeur front-end",
+    suffix: "— stage 6 mois",
+    company: "Habiteo",
+    sector: "proptech immobilier",
+    dates: "2022 — 2023",
+    paragraph: [
+      "Évolutions d'interface sur 2 applications web en Vue.js, Vuetify et TypeScript : 3 à 5 tickets Jira par semaine, en autonomie.",
+    ],
+  },
+  {
+    initials: "MF",
+    title: "Agent de sécurité",
+    company: "Ministère des Finances",
+    sector: "data center",
+    dates: "2017 — 2022",
+    paragraph: ["Avant le code : la sécurité physique d'un data center."],
+    note: "oui, j'ai gardé des serveurs avant d'en déployer",
+  },
+];
+
+export const education: Education[] = [
+  {
+    title: "Bac+4 Développeur web full stack",
+    detail: "Cloud Campus, en alternance — diplôme obtenu avec GLHF",
+    dates: "2024 — 2026",
+  },
+  {
+    title: "Bac+2 Développeur web full stack",
+    detail: "OpenClassrooms",
+    dates: "2021 — 2022",
+  },
+];
