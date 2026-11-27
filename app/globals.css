@@ -293,6 +293,11 @@ body {
   .note-hide-small {
     display: none;
   }
+
+  .note-above {
+    position: relative;
+    z-index: 2;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

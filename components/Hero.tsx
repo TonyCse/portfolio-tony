@@ -8,7 +8,7 @@ const EMAIL = "tonycseresznyak@hotmail.com";
 export default function Hero() {
   return (
     <section className="sec px-8 pb-11 max-[680px]:px-5 max-[680px]:pb-9">
-      <Note side="left" arrow="down" top={20}>
+      <Note side="left" arrow="down" top={20} above>
         c&apos;est moi.
       </Note>
 

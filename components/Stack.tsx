@@ -27,7 +27,7 @@ export default function Stack() {
   return (
     <section id="stack" className="sec px-8 py-12 max-[680px]:px-5 max-[680px]:py-9">
       <Note side="right" arrow="down" top={60}>
-        ce que j&apos;ouvre tous les matins
+        dans mon cerveau il y a...
       </Note>
 
       <div className="mb-6">

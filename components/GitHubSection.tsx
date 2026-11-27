@@ -25,15 +25,6 @@ function longDate(iso: string) {
   return `${d} ${MONTHS_LONG[m - 1]} ${y}`;
 }
 
-function Tile({ value, label }: { value: number; label: string }) {
-  return (
-    <Card className="flex-[1_1_130px] gap-1.5 px-[18px] py-4">
-      <div className="text-[26px] font-semibold tracking-[-0.03em]">{value}</div>
-      <div className="font-mono text-[11px] text-muted">{label}</div>
-    </Card>
-  );
-}
-
 export default async function GitHubSection() {
   const stats = await getGitHubStats();
   const { groups, total } = groupLanguages(stats.languages);
@@ -70,13 +61,6 @@ export default async function GitHubSection() {
             </div>
             <ContributionGraph days={stats.days} summary={summary} />
           </Card>
-        </div>
-
-        <div className="flex flex-wrap gap-4">
-          <Tile value={stats.publicRepos} label="dépôts publics" />
-          <Tile value={stats.totalContributions} label="contributions / an" />
-          <Tile value={stats.activeDays} label="jours actifs" />
-          <Tile value={stats.bestDay.count} label="record en un jour" />
         </div>
 
         <div className="grid grid-cols-1 gap-4 min-[681px]:grid-cols-2">

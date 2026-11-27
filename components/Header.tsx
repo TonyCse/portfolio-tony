@@ -6,7 +6,22 @@ export default function Header() {
   return (
     <header className="relative flex flex-wrap items-center justify-between gap-4 border-b border-line px-8 py-4">
       <a href="#top" className="flex items-center gap-2.5 text-[15px] font-semibold hover:opacity-70">
-        <Image src="/mascot-neutral.png" alt="" width={36} height={36} />
+        <span className="group relative flex h-9 w-9 shrink-0 items-end justify-center">
+          <Image
+            src="/mascot-neutral.png"
+            alt=""
+            width={36}
+            height={33}
+            className="block group-hover:hidden"
+          />
+          <Image
+            src="/mascot-wow.png"
+            alt=""
+            width={36}
+            height={36}
+            className="hidden group-hover:block"
+          />
+        </span>
         <span>tony</span>
         <span className="font-mono text-[13px] font-normal text-muted">/ portfolio</span>
       </a>
