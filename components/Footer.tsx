@@ -12,7 +12,17 @@ export default async function Footer() {
   return (
     <footer className="flex flex-wrap justify-between gap-3 border-t border-line px-8 py-5 font-mono text-[12px] text-muted max-[680px]:px-5">
       <span>conçu &amp; codé à la main par Tony · {year}</span>
-      <span className="w-full text-[11px]">mascotte inspirée de oneko.js</span>
+      <span className="w-full text-[11px]">
+        mascotte inspirée de{" "}
+        <a
+          href="https://github.com/adryd325/oneko.js"
+          target="_blank"
+          rel="noreferrer"
+          className="underline underline-offset-2 hover:opacity-70"
+        >
+          oneko.js
+        </a>
+      </span>
       <MascotToggle />
       <a href="#top" className="inline-flex min-h-11 items-center hover:opacity-70">
         retour en haut ↑

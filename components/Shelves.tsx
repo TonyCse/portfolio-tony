@@ -4,7 +4,7 @@ import GameSpine from "./GameSpine";
 import MangaSpine from "./MangaSpine";
 import Note from "./Note";
 import SectionLabel from "./SectionLabel";
-import Shelf from "./Shelf";
+import Shelf, { ShelfRow } from "./Shelf";
 
 export default function Shelves() {
   return (
@@ -13,28 +13,24 @@ export default function Shelves() {
         <SectionLabel>à côté / 02</SectionLabel>
       </div>
 
-      <div className="flex flex-col gap-4">
-        <div className="relative">
-          <Note side="right" arrow="down" top={70} inset>
-            les jeux qui m&apos;ont volé le plus d&apos;heures
-          </Note>
-          <Shelf title="Vidéothèque" meta="switch · ps5 · pc">
+      <div className="relative">
+        <Note side="left" arrow="down" top={70} inset>
+          les jeux qui m&apos;ont volé le plus d&apos;heures
+        </Note>
+        <Note side="right" arrow="down" top={70} inset>
+          les mangas que je relis en boucle
+        </Note>
+        <Shelf title="Étagères" meta="jeux · mangas">
+          <ShelfRow>
             {games.map((game, i) => (
               <GameSpine key={i} {...game} />
             ))}
-          </Shelf>
-        </div>
-
-        <div className="relative">
-          <Note side="left" arrow="down" top={70} inset>
-            les mangas que je relis en boucle
-          </Note>
-          <Shelf title="Mangathèque" meta="étagère / [à remplir]">
+            <div aria-hidden="true" className="w-8 shrink-0" />
             {mangas.map((manga) => (
               <MangaSpine key={manga.title} {...manga} />
             ))}
-          </Shelf>
-        </div>
+          </ShelfRow>
+        </Shelf>
       </div>
     </section>
   );
