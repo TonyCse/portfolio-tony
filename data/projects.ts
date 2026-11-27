@@ -12,6 +12,8 @@ export type Project = {
   links: ProjectLink[];
   /** Carte vedette, sur toute la largeur. */
   featured?: boolean;
+  /** Vidéo de présentation dans public/ : remplace la capture, lue en boucle muette. */
+  video?: string;
 };
 
 export const projects: Project[] = [
@@ -24,6 +26,7 @@ export const projects: Project[] = [
     chips: ["Next.js", "Three.js", "Gemini"],
     links: [{ label: "site", href: "https://www.bibliotech-app.com/" }],
     featured: true,
+    video: "/projets/BiblioTech_presentation.mp4",
   },
   {
     slug: "glhf",

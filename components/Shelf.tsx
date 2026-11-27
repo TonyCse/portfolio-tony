@@ -2,7 +2,6 @@
 
 import { useState, type ReactNode } from "react";
 import Card from "./Card";
-import ShelfBuddy from "./ShelfBuddy";
 import { ShelfContext } from "./ShelfContext";
 
 /**
@@ -22,16 +21,13 @@ export default function Shelf({
 
   return (
     <ShelfContext.Provider value={{ active, setActive }}>
-      <div className="relative flex h-full flex-col">
-        <Card className="px-6 pt-7 pb-2">
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="text-[17px] font-semibold">{title}</h3>
-            <span className="font-mono text-[12px] text-muted">{meta}</span>
-          </div>
-          {children}
-        </Card>
-        <ShelfBuddy />
-      </div>
+      <Card className="px-6 pt-5 pb-2">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-[17px] font-semibold">{title}</h3>
+          <span className="font-mono text-[12px] text-muted">{meta}</span>
+        </div>
+        {children}
+      </Card>
     </ShelfContext.Provider>
   );
 }

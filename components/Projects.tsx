@@ -24,7 +24,19 @@ function Thumb({ project, featured }: { project: Project; featured: boolean }) {
 
   return (
     <div className={`relative ${ratio} border-b border-line`}>
-      {hasCapture(project.slug) ? (
+      {project.video ? (
+        <video
+          src={project.video}
+          aria-label={`Présentation de ${project.title}`}
+          className="absolute inset-0 size-full object-cover"
+          controls
+          muted
+          loop
+          autoPlay
+          playsInline
+          preload="metadata"
+        />
+      ) : hasCapture(project.slug) ? (
         <Image src={src} alt={`Capture de ${project.title}`} fill sizes="(min-width: 760px) 720px, 100vw" className="object-cover" />
       ) : (
         <div className="hatch flex size-full items-center justify-center font-mono text-[12px] text-muted">
@@ -85,7 +97,7 @@ export default function Projects() {
   return (
     <section id="projets" className="sec px-8 py-12 max-[680px]:px-5 max-[680px]:py-9">
       <div className="mb-6 flex items-baseline justify-between gap-4">
-        <SectionLabel>projets / 05</SectionLabel>
+        <SectionLabel>projets</SectionLabel>
         <a href="#" className="py-3 font-mono text-[13px] text-muted hover:opacity-70">
           tout voir →
         </a>
@@ -95,7 +107,7 @@ export default function Projects() {
         {featured && (
           <div className="relative col-span-full">
             <Note side="right" arrow="down" top={60} inset>
-              mon petit dernier. l&apos;étagère est en 3D, allez voir
+              mon petit dernier.
             </Note>
             <ProjectCard project={featured} />
           </div>

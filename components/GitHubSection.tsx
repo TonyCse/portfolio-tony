@@ -2,6 +2,7 @@ import { getGitHubStats, groupLanguages } from "@/lib/github";
 import Card from "./Card";
 import ContributionGraph from "./ContributionGraph";
 import Note from "./Note";
+import ShelfBuddy from "./ShelfBuddy";
 import SectionLabel from "./SectionLabel";
 
 const LANGUAGE_COLORS: Record<string, string> = {
@@ -49,7 +50,8 @@ export default async function GitHubSection() {
           <Note side="left" arrow="down" top={40} inset>
             branché en direct sur l&apos;API GitHub
           </Note>
-          <Card className="p-5">
+          <ShelfBuddy position="center" />
+          <Card className="p-5 pt-7">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <div className="text-[15px] font-semibold">
                 {stats.totalContributions} contributions{" "}

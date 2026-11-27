@@ -10,7 +10,13 @@ const FIRST_WAVE_DELAY = 400;
 const MIN_GAP = 8000;
 const RANDOM_GAP = 4000;
 
-export default function ShelfBuddy() {
+/* `corner` : coin haut droit ; `center` : milieu du bord haut. Le conteneur parent doit être `relative`. */
+const POSITION = {
+  corner: "right-6 max-[680px]:right-4",
+  center: "left-1/2 -ml-[49.5px]",
+} as const;
+
+export default function ShelfBuddy({ position = "corner" }: { position?: keyof typeof POSITION }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
 
@@ -95,7 +101,7 @@ export default function ShelfBuddy() {
     <div
       ref={rootRef}
       aria-hidden="true"
-      className="footer-buddy pointer-events-auto absolute top-[-100px] right-6 h-[127px] w-[99px] max-[680px]:right-4 max-[680px]:origin-[100%_100px] max-[680px]:scale-[.8]"
+      className={`footer-buddy pointer-events-auto absolute top-[-100px] h-[127px] w-[99px] max-[680px]:origin-[100%_100px] max-[680px]:scale-[.8] ${POSITION[position]}`}
     >
       <div ref={bodyRef} className="fb-body" />
       <div className="fb-legs" />
