@@ -3,6 +3,8 @@ import { Caveat } from "next/font/google";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { ThemeProvider } from "next-themes";
+import RedrawRoot from "@/components/redraw/RedrawRoot";
+import RedrawButton from "@/components/redraw/RedrawButton";
 import "./globals.css";
 
 const caveat = Caveat({
@@ -43,10 +45,15 @@ export default function RootLayout({
       <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <div className="px-4">
-            <div className="col mx-auto min-h-screen w-full max-w-[760px] border-x border-line bg-bg">
+            <div
+              data-redraw-root
+              className="col mx-auto min-h-screen w-full max-w-[760px] border-x border-line bg-bg"
+            >
               {children}
             </div>
           </div>
+          <RedrawRoot />
+          <RedrawButton variant="floating" />
         </ThemeProvider>
       </body>
     </html>

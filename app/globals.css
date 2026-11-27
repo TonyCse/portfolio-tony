@@ -12,6 +12,8 @@
   --acc: #f2b705;
   --ok: #1f9d55;
   --wip: #d98e04;
+  --pen-blue: #2f5bd9;
+  --pen-red: #d7262c;
 }
 
 .dark {
@@ -25,6 +27,8 @@
   --acc: #f2b705;
   --ok: #1f9d55;
   --wip: #d98e04;
+  --pen-blue: #7c9bff;
+  --pen-red: #ff6b6b;
 }
 
 @theme inline {
@@ -133,6 +137,12 @@ body {
     border-left: 0;
     border-right: 0;
   }
+}
+
+/* Mode « redessiner » : calque masqué jusqu'à sa révélation */
+.rd-hidden {
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
 }
 
 /* Focus visible sur tous les éléments interactifs */
