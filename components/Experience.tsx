@@ -34,7 +34,7 @@ export default function Experience() {
   return (
     <section id="parcours" className="sec px-8 py-12 max-[680px]:px-5 max-[680px]:py-9">
       <div className="mb-6">
-        <SectionLabel>parcours / 03</SectionLabel>
+        <SectionLabel>parcours</SectionLabel>
       </div>
 
       <div className="flex flex-col gap-[30px]">
@@ -47,7 +47,7 @@ export default function Experience() {
                   alt={job.company}
                   fill
                   sizes="44px"
-                  className="object-contain p-1.5"
+                  className={`object-contain p-1.5${job.invertLogo ? " logo-invert" : ""}`}
                 />
               ) : (
                 job.initials
@@ -103,7 +103,13 @@ export default function Experience() {
           <div key={item.title} className="grid grid-cols-[46px_1fr] gap-4">
             <div className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line bg-paper font-mono text-[12px] font-medium">
               {item.logo && (
-                <Image src={item.logo} alt="" fill sizes="44px" className="object-contain p-1.5" />
+                <Image
+                  src={item.logo}
+                  alt=""
+                  fill
+                  sizes="44px"
+                  className={`object-contain p-1.5${item.invertLogo ? " logo-invert" : ""}`}
+                />
               )}
             </div>
 

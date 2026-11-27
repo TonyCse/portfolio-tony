@@ -5,6 +5,8 @@ export type Job = {
   initials: string;
   /** Logo de l'entreprise, dans public/. Remplace les initiales dans la tuile. */
   logo?: string;
+  /** Logo inversé en mode sombre (logo noir). */
+  invertLogo?: boolean;
   title: string;
   /** Texte gris qui suit le titre, par exemple « — alternance ». */
   suffix?: string;
@@ -23,12 +25,15 @@ export type Education = {
   dates: string;
   /** Logo de l'école ou de l'organisme, dans public/. */
   logo?: string;
+  /** Logo inversé en mode sombre (logo noir). */
+  invertLogo?: boolean;
 };
 
 export const jobs: Job[] = [
   {
     initials: "SV",
     logo: "/logos/spider-vo.jpg",
+    invertLogo: true,
     title: "Développeur full-stack",
     suffix: "— alternance",
     company: "Spider-VO",
@@ -68,12 +73,13 @@ export const jobs: Job[] = [
   {
     initials: "MF",
     logo: "/logos/dgfip.svg",
+    invertLogo: true,
     title: "Agent de sécurité",
     company: "Ministère des Finances",
     sector: "data center",
     dates: "2017 — 2022",
     paragraph: ["Avant le code : la sécurité physique d'un data center."],
-    note: "oui, j'ai gardé des serveurs avant d'en déployer",
+    note: "j'ai gardé des serveurs avant d'en déployer",
   },
 ];
 
@@ -95,5 +101,6 @@ export const education: Education[] = [
     detail: "Spider-VO Paris",
     dates: "10/2025 (1 semaine)",
     logo: "/logos/spider-vo.jpg",
+    invertLogo: true,
   },
 ];

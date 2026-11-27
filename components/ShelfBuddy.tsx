@@ -2,22 +2,23 @@
 
 import { useEffect, useRef } from "react";
 
-/* Mascotte assise sur le bord haut droit du footer. Animations en CSS (globals.css) ;
-   ce composant ne fait que déclencher le coucou et mettre les animations en pause. */
+/* Mascotte assise sur le coin haut droit de la carte d'étagères. Animations en CSS (globals.css) ;
+   ce composant ne fait que déclencher le coucou et mettre les animations en pause.
+   Il doit être rendu dans un conteneur `relative` qui entoure la carte (le cadre coupe le contenu qui dépasse). */
 
 const FIRST_WAVE_DELAY = 400;
 const MIN_GAP = 8000;
 const RANDOM_GAP = 4000;
 
-export default function FooterBuddy() {
+export default function ShelfBuddy() {
   const rootRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
     const body = bodyRef.current;
-    const footer = root?.closest("footer");
-    if (!root || !body || !footer) return;
+    const host = root?.parentElement;
+    if (!root || !body || !host) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let inView = false;
@@ -36,7 +37,7 @@ export default function FooterBuddy() {
       body.classList.add("is-waving");
     };
 
-    // Coucou au hasard, toutes les 8 à 12 s, tant que le footer est visible.
+    // Coucou au hasard, toutes les 8 à 12 s, tant que la carte est visible.
     const stopLoop = () => window.clearTimeout(loopTimer);
     const startLoop = () => {
       stopLoop();
@@ -55,7 +56,6 @@ export default function FooterBuddy() {
       ([entry]) => {
         inView = entry.intersectionRatio >= 0.4;
         syncPause();
-        window.dispatchEvent(new CustomEvent(inView ? "footer-buddy:visible" : "footer-buddy:hidden"));
         if (inView) {
           if (!firstShown) {
             firstShown = true;
@@ -76,7 +76,7 @@ export default function FooterBuddy() {
     };
 
     syncPause();
-    io.observe(footer);
+    io.observe(host);
     body.addEventListener("animationend", onAnimationEnd);
     root.addEventListener("pointerenter", wave);
     document.addEventListener("visibilitychange", onVisibility);
@@ -95,7 +95,7 @@ export default function FooterBuddy() {
     <div
       ref={rootRef}
       aria-hidden="true"
-      className="footer-buddy pointer-events-auto absolute top-[-100px] right-8 h-[127px] w-[99px] max-[680px]:right-4 max-[680px]:origin-[100%_100px] max-[680px]:scale-[.8]"
+      className="footer-buddy pointer-events-auto absolute top-[-100px] right-6 h-[127px] w-[99px] max-[680px]:right-4 max-[680px]:origin-[100%_100px] max-[680px]:scale-[.8]"
     >
       <div ref={bodyRef} className="fb-body" />
       <div className="fb-legs" />

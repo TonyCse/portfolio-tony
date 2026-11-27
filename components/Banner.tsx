@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useSyncExternalStore, type CSSProperties } from "react";
 import { useTheme } from "next-themes";
 import LiquidEther from "./LiquidEther";
 
@@ -21,9 +21,17 @@ const DARK = {
 };
 
 /* Bannière animée (composant LiquidEther de reactbits, sans dépendance). */
+const noopSubscribe = () => () => {};
+
 export default function Banner() {
   const { resolvedTheme } = useTheme();
-  const palette = resolvedTheme === "dark" ? DARK : LIGHT;
+  // Le serveur et le premier rendu client utilisent la palette claire ; le thème réel s'applique après l'hydratation.
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+  const palette = mounted && resolvedTheme === "dark" ? DARK : LIGHT;
   const background: CSSProperties = { background: palette.fallback };
 
   return (

@@ -416,3 +416,8 @@ body {
     background-position-x: 0;
   }
 }
+
+/* Logos noirs (ChatGPT, Codex) : éclaircis en mode sombre. */
+.dark .logo-invert {
+  filter: invert(1);
+}

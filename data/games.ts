@@ -54,7 +54,7 @@ export const games: Game[] = [
     body: "white",
     image: "/games/pokemon-arceus-switch-spine.jpg",
     front: "/games/pokemon-arceus-switch-cover.jpg",
-    spineRatio: 0.06,
+    spineRatio: 0.076,
     coverRatio: 0.622,
   },
   {
@@ -63,7 +63,7 @@ export const games: Game[] = [
     body: "white",
     image: "/games/pikmin4-switch-spine.jpg",
     front: "/games/pikmin4-switch-cover.jpg",
-    spineRatio: 0.06,
+    spineRatio: 0.076,
     coverRatio: 0.612,
   },
   {
