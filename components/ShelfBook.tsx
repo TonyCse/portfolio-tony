@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useContext, useId, type CSSProperties, type ReactNode } from "react";
+import { ShelfContext } from "./ShelfContext";
 
 type ShelfBookProps = {
   /** Hauteur de la tranche, en px. */
@@ -21,14 +22,16 @@ type ShelfBookProps = {
 
 /* Tranche d'étagère : survol = elle remonte (souris), clic = la couverture s'ouvre. */
 export default function ShelfBook({ height, width, coverWidth, label, spine, cover, style }: ShelfBookProps) {
-  const [open, setOpen] = useState(false);
+  const id = useId();
+  const { active, setActive } = useContext(ShelfContext);
+  const open = active === id;
 
   return (
     <button
       type="button"
       aria-label={label}
       aria-expanded={open}
-      onClick={() => setOpen((v) => !v)}
+      onClick={() => setActive(open ? null : id)}
       className="relative shrink-0 cursor-pointer transition-[width] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink motion-reduce:transition-none"
       style={{ height, width: open ? coverWidth : width, zIndex: open ? 2 : undefined, ...style }}
     >

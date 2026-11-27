@@ -6,11 +6,11 @@ export default function Contact() {
   return (
     <section id="contact" className="sec px-8 py-16 text-center max-[680px]:px-5 max-[680px]:py-9">
       <Note side="right" arrow="up" top={286}>
-        le bouton le plus important de la page
+        Restons en contact
       </Note>
 
       <Image
-        src="/mascot-glasses.png"
+        src="/mascots/glasses.png"
         alt=""
         width={96}
         height={96}

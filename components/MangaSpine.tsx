@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import type { Manga, MangaStyle } from "@/data/mangas";
 import ShelfBook from "./ShelfBook";
 
@@ -15,13 +16,42 @@ const STYLE: Record<MangaStyle, { surface: CSSProperties; bordered: boolean }> =
   },
 };
 
-/* Proportions d'une couverture de manga : largeur ≈ 0,68 × hauteur. */
-const COVER_RATIO = 0.68;
-
-/** Tranche de manga : titre vertical et volume, couverture ouverte au clic. */
-export default function MangaSpine({ title, volume, width, height, style, tilted = false }: Manga) {
+/** Tranche de manga : titre vertical et volume ; couverture réelle au clic si elle existe. */
+export default function MangaSpine({
+  title,
+  volume,
+  width,
+  height,
+  style,
+  spineImage,
+  image,
+  coverRatio,
+  tilted = false,
+}: Manga) {
   const s = STYLE[style];
-  const coverWidth = Math.round(height * COVER_RATIO);
+  const coverWidth = Math.round(height * (coverRatio ?? 0.68));
+
+  if (spineImage) {
+    return (
+      <ShelfBook
+        height={height}
+        width={width}
+        coverWidth={coverWidth}
+        label={`${title}, tome ${volume}`}
+        spine={
+          <span className="relative block size-full overflow-hidden rounded-t-[3px] border-[1.5px] border-b-0 border-ink">
+            <Image src={spineImage} alt="" fill sizes={`${width}px`} className="object-fill" />
+          </span>
+        }
+        cover={
+          image ? (
+            <Image src={image} alt={title} fill sizes={`${coverWidth}px`} className="object-cover" />
+          ) : null
+        }
+        style={tiltStyle(tilted)}
+      />
+    );
+  }
 
   const spine: CSSProperties = {
     ...s.surface,
@@ -41,7 +71,9 @@ export default function MangaSpine({ title, volume, width, height, style, tilted
     ...(s.bordered && { border: "1.5px solid var(--ink)", borderBottom: 0 }),
   };
 
-  const cover = (
+  const cover = image ? (
+    <Image src={image} alt={title} fill sizes={`${coverWidth}px`} className="object-cover" />
+  ) : (
     <span
       className="flex size-full flex-col items-center justify-center gap-2 border border-ink p-3 text-center"
       style={{ ...s.surface, fontFamily: "var(--font-mono)" }}
@@ -64,10 +96,11 @@ export default function MangaSpine({ title, volume, width, height, style, tilted
         </span>
       }
       cover={cover}
-      style={{
-        ...(tilted && { marginLeft: 10, transform: "rotate(9deg)", transformOrigin: "bottom left" }),
-        ...style,
-      }}
+      style={tiltStyle(tilted)}
     />
   );
+}
+
+function tiltStyle(tilted: boolean): CSSProperties | undefined {
+  return tilted ? { marginLeft: 10, transform: "rotate(9deg)", transformOrigin: "bottom left" } : undefined;
 }

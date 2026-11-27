@@ -28,7 +28,7 @@ export type Education = {
 export const jobs: Job[] = [
   {
     initials: "SV",
-    logo: "/spider-vo.jpg",
+    logo: "/logos/spider-vo.jpg",
     title: "Développeur full-stack",
     suffix: "— alternance",
     company: "Spider-VO",
@@ -55,7 +55,7 @@ export const jobs: Job[] = [
   },
   {
     initials: "HB",
-    logo: "/habiteo.png",
+    logo: "/logos/habiteo.png",
     title: "Développeur front-end",
     suffix: "— stage 6 mois",
     company: "Habiteo",
@@ -67,7 +67,7 @@ export const jobs: Job[] = [
   },
   {
     initials: "MF",
-    logo: "/dgfip.svg",
+    logo: "/logos/dgfip.svg",
     title: "Agent de sécurité",
     company: "Ministère des Finances",
     sector: "data center",
@@ -82,18 +82,18 @@ export const education: Education[] = [
     title: "Bac+4 Développeur web full stack",
     detail: "Cloud Campus, en alternance — diplôme obtenu avec GLHF",
     dates: "2024 — 2026",
-    logo: "/cc.png",
+    logo: "/logos/cloud-campus.png",
   },
   {
     title: "Bac+2 Développeur web full stack",
     detail: "OpenClassrooms",
     dates: "2021 — 2022",
-    logo: "/oc.png",
+    logo: "/logos/openclassrooms.png",
   },
   {
     title: "Formation IA & prompt engineering",
     detail: "Spider-VO Paris",
     dates: "10/2025 (1 semaine)",
-    logo: "/spider-vo.jpg",
+    logo: "/logos/spider-vo.jpg",
   },
 ];

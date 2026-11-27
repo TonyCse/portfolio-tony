@@ -7,14 +7,14 @@ export default function Header() {
       <a href="#top" className="flex items-center gap-2.5 text-[15px] font-semibold hover:opacity-70">
         <span className="group relative flex h-9 w-9 shrink-0 items-end justify-center">
           <Image
-            src="/mascot-neutral.png"
+            src="/mascots/neutral.png"
             alt=""
             width={36}
             height={33}
             className="block group-hover:hidden"
           />
           <Image
-            src="/mascot-wow.png"
+            src="/mascots/wow.png"
             alt=""
             width={36}
             height={36}

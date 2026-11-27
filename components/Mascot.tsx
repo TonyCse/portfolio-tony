@@ -38,7 +38,7 @@ export default function Mascot() {
       className="mascot group relative flex h-[136px] w-[136px] shrink-0 cursor-pointer items-end justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acc"
     >
       <Image
-        src="/mascot-neutral.png"
+        src="/mascots/neutral.png"
         alt={wow ? "" : NEUTRAL_ALT}
         width={136}
         height={124}
@@ -46,7 +46,7 @@ export default function Mascot() {
         className={`block drop-shadow-[0_6px_10px_rgba(0,0,0,0.18)] ${wow ? "hidden" : "block"}`}
       />
       <Image
-        src="/mascot-wow.png"
+        src="/mascots/wow.png"
         alt={wow ? WOW_ALT : ""}
         aria-hidden={!wow}
         width={136}

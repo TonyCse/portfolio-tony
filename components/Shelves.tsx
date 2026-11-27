@@ -31,7 +31,7 @@ export default function Shelves() {
           </Note>
           <Shelf title="Mangathèque" meta="étagère / [à remplir]">
             {mangas.map((manga) => (
-              <MangaSpine key={manga.volume} {...manga} />
+              <MangaSpine key={manga.title} {...manga} />
             ))}
           </Shelf>
         </div>

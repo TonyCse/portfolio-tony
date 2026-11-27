@@ -3,11 +3,11 @@ import Image from "next/image";
 import type { Game, GameBody, Platform } from "@/data/games";
 import ShelfBook from "./ShelfBook";
 
-/* Couleurs fixes, pas thématisées : ce sont des boîtes de jeu. */
+/* Couleurs fixes, pas thématisées : ce sont des boîtes de jeu. Hauteurs agrandies. */
 const PLATFORM: Record<Platform, { band: string; text: string; width: number; height: number }> = {
-  Switch: { band: "#D7262C", text: "#FFFFFF", width: 27, height: 170 },
-  PS5: { band: "#FFFFFF", text: "#121212", width: 34, height: 172 },
-  PC: { band: "#121212", text: "#FFFFFF", width: 38, height: 186 },
+  Switch: { band: "#D7262C", text: "#FFFFFF", width: 36, height: 420 },
+  PS5: { band: "#FFFFFF", text: "#121212", width: 38, height: 330 },
+  PC: { band: "#121212", text: "#FFFFFF", width: 24, height: 330 },
 };
 
 const BODY: Record<GameBody, CSSProperties> = {
@@ -21,13 +21,11 @@ const BODY: Record<GameBody, CSSProperties> = {
   paper: { background: "var(--paper)", color: "var(--ink)" },
 };
 
-/* Proportions d'une jaquette de jeu : largeur = 0,61 × hauteur. */
-const COVER_RATIO = 0.61;
-
-/** Boîte de jeu : tranche fermée, jaquette ouverte au clic. */
-export default function GameSpine({ title, platform, body, tilted = false, image, front }: Game) {
+/** Boîte de jeu : tranche fermée, jaquette ouverte au clic, aux proportions réelles. */
+export default function GameSpine({ title, platform, body, tilted = false, image, front, spineRatio, coverRatio }: Game) {
   const p = PLATFORM[platform];
-  const coverWidth = Math.round(p.height * COVER_RATIO);
+  const coverWidth = Math.round(p.height * (coverRatio ?? 0.61));
+  const spineWidth = image ? Math.max(14, Math.round(p.height * (spineRatio ?? 0.08))) : p.width;
 
   const tiltStyle: CSSProperties | undefined = tilted
     ? { marginLeft: 10, transform: "rotate(8deg)", transformOrigin: "bottom left" }
@@ -49,13 +47,13 @@ export default function GameSpine({ title, platform, body, tilted = false, image
   let spine;
   if (image) {
     spine = (
-      <span style={{ ...spineFrame, background: "#E4002B" }}>
-        <Image src={image} alt="" fill sizes={`${p.width}px`} className="object-contain" />
+      <span style={spineFrame}>
+        <Image src={image} alt="" fill sizes={`${spineWidth}px`} className="object-fill" />
       </span>
     );
   } else {
     const band: CSSProperties = {
-      height: 36,
+      height: 40,
       flex: "none",
       background: p.band,
       color: p.text,
@@ -64,7 +62,7 @@ export default function GameSpine({ title, platform, body, tilted = false, image
       alignItems: "center",
       justifyContent: "center",
       fontFamily: "var(--font-mono)",
-      fontSize: 9,
+      fontSize: 10,
       fontWeight: 700,
       letterSpacing: "0.12em",
     };
@@ -75,9 +73,9 @@ export default function GameSpine({ title, platform, body, tilted = false, image
       display: "flex",
       alignItems: "center",
       justifyContent: "flex-start",
-      padding: "10px 0",
+      padding: "12px 0",
       fontFamily: "var(--font-mono)",
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: 500,
     };
     spine = (
@@ -96,14 +94,14 @@ export default function GameSpine({ title, platform, body, tilted = false, image
       style={{ ...BODY[body], fontFamily: "var(--font-mono)" }}
     >
       <span className="text-[11px] font-semibold uppercase tracking-[0.08em]">{platform}</span>
-      <span className="text-[13px] font-medium leading-tight">{title}</span>
+      <span className="text-[14px] font-medium leading-tight">{title}</span>
     </span>
   );
 
   return (
     <ShelfBook
       height={p.height}
-      width={p.width}
+      width={spineWidth}
       coverWidth={coverWidth}
       label={`${title}, ${platform}`}
       spine={spine}
