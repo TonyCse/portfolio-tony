@@ -26,7 +26,7 @@ export default function OpengraphImage() {
             Tony Cseresznyak
           </div>
           <div style={{ display: "flex", fontSize: 36, color: "#5E5E59" }}>
-            Développeur front-end · Paris — mobile partout
+            Développeur front-end · Paris — mobile dans toute la France
           </div>
         </div>
         <div style={{ display: "flex", width: 120, height: 8, background: "#F2B705" }} />

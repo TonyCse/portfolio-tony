@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { education, jobs, type Segment } from "@/data/experience";
 import Note from "./Note";
 import SectionLabel from "./SectionLabel";
@@ -39,8 +40,18 @@ export default function Experience() {
       <div className="flex flex-col gap-[30px]">
         {jobs.map((job) => (
           <div key={job.company} className="relative grid grid-cols-[46px_1fr] gap-4">
-            <div className="flex size-11 items-center justify-center rounded-[10px] border border-line bg-paper font-mono text-[12px] font-medium">
-              {job.initials}
+            <div className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line bg-paper font-mono text-[12px] font-medium">
+              {job.logo ? (
+                <Image
+                  src={job.logo}
+                  alt={job.company}
+                  fill
+                  sizes="44px"
+                  className="object-contain p-1.5"
+                />
+              ) : (
+                job.initials
+              )}
             </div>
 
             <div className="min-w-0">
@@ -83,15 +94,26 @@ export default function Experience() {
         ))}
       </div>
 
-      <div className="mt-9 flex flex-col gap-2.5 rounded-[12px] border border-line bg-paper px-5 py-[18px] text-[14px]">
-        <div className="font-mono text-[12px] text-muted">FORMATION</div>
+      <div className="mt-10 mb-6">
+        <SectionLabel>formation</SectionLabel>
+      </div>
+
+      <div className="flex flex-col gap-[30px]">
         {education.map((item) => (
-          <div key={item.title} className="flex flex-wrap justify-between gap-3">
-            <span>
-              <strong className="font-medium">{item.title}</strong>{" "}
-              <span className="text-muted">· {item.detail}</span>
-            </span>
-            <span className="font-mono text-[12px] text-muted">{item.dates}</span>
+          <div key={item.title} className="grid grid-cols-[46px_1fr] gap-4">
+            <div className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line bg-paper font-mono text-[12px] font-medium">
+              {item.logo && (
+                <Image src={item.logo} alt="" fill sizes="44px" className="object-contain p-1.5" />
+              )}
+            </div>
+
+            <div className="min-w-0">
+              <div className="flex flex-wrap justify-between gap-3">
+                <h3 className="text-[16px] font-semibold">{item.title}</h3>
+                <div className="pt-[3px] font-mono text-[12px] text-muted">{item.dates}</div>
+              </div>
+              <div className="mt-0.5 text-[14px] text-muted">{item.detail}</div>
+            </div>
           </div>
         ))}
       </div>

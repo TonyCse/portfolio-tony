@@ -18,7 +18,7 @@ export default function Shelves() {
           <Note side="right" arrow="down" top={70} inset>
             les jeux qui m&apos;ont volé le plus d&apos;heures
           </Note>
-          <Shelf title="Vidéothèque" meta="switch · ps5 · pc" rowGap="gap-[5px]">
+          <Shelf title="Vidéothèque" meta="switch · ps5 · pc">
             {games.map((game, i) => (
               <GameSpine key={i} {...game} />
             ))}
@@ -29,7 +29,7 @@ export default function Shelves() {
           <Note side="left" arrow="down" top={70} inset>
             les mangas que je relis en boucle
           </Note>
-          <Shelf title="Mangathèque" meta="étagère / [à remplir]" rowGap="gap-1.5">
+          <Shelf title="Mangathèque" meta="étagère / [à remplir]">
             {mangas.map((manga) => (
               <MangaSpine key={manga.volume} {...manga} />
             ))}

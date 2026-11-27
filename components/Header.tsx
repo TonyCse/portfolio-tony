@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Note from "./Note";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Header() {
@@ -33,9 +32,6 @@ export default function Header() {
         <ThemeToggle />
       </nav>
 
-      <Note side="right" arrow="curl" top={22} hideOnSmall>
-        clique !
-      </Note>
     </header>
   );
 }

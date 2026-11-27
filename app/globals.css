@@ -290,6 +290,11 @@ body {
 }
 
 @media (max-width: 1259.98px) {
+  /* Sur mobile et tablette, les notes manuscrites sont retirées. */
+  .note {
+    display: none;
+  }
+
   .note-hide-small {
     display: none;
   }

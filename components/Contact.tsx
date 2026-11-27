@@ -10,19 +10,19 @@ export default function Contact() {
       </Note>
 
       <Image
-        src="/mascot-wow.png"
+        src="/mascot-glasses.png"
         alt=""
         width={96}
         height={96}
-        className="mx-auto block h-24 w-24"
+        className="mx-auto block h-24 w-24 object-contain"
       />
 
       <h2 className="mt-[18px] text-[30px] font-semibold tracking-[-0.03em]">
-        Tu as scrollé jusqu&apos;ici ?
+        Une question, une idée, une offre ?
       </h2>
 
       <p className="mx-auto mt-2.5 max-w-[440px] text-[16px] leading-[1.6] text-muted">
-        Alternance, CDI ou simple question : écris-moi, on en parle.
+        Alternance, CDI ou simple question : le message arrive directement, on en parle.
       </p>
 
       <div className="mt-[26px] flex flex-wrap justify-center gap-2.5">

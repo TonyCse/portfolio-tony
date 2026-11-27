@@ -2,19 +2,16 @@ import type { ReactNode } from "react";
 import Card from "./Card";
 
 /**
- * Étagère : carte avec un titre, un sous-titre mono à droite, une rangée
- * d'objets défilant horizontalement, puis une planche pleine largeur.
+ * Étagère : carte avec un titre, un sous-titre mono à droite, un rail de
+ * tranches qui défile horizontalement, puis une planche sous les tranches.
  */
 export default function Shelf({
   title,
   meta,
-  rowGap,
   children,
 }: {
   title: string;
   meta: string;
-  /** Espacement entre les objets, par exemple « gap-[5px] ». */
-  rowGap: string;
   children: ReactNode;
 }) {
   return (
@@ -24,9 +21,11 @@ export default function Shelf({
         <span className="font-mono text-[12px] text-muted">{meta}</span>
       </div>
 
-      <div className={`mt-[22px] flex items-end overflow-x-auto px-1.5 ${rowGap}`}>{children}</div>
+      <div className="mt-2 flex items-end gap-[3px] overflow-x-auto overscroll-x-contain pt-3 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {children}
+      </div>
 
-      <div aria-hidden="true" className="-mx-6 h-2 rounded-[2px] bg-ink" />
+      <div aria-hidden="true" className="-mx-6 mt-1 h-2 rounded-full bg-ink/10" />
     </Card>
   );
 }

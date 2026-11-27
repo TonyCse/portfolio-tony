@@ -3,6 +3,8 @@ export type Segment = string | { strong: string } | { link: string; href: string
 
 export type Job = {
   initials: string;
+  /** Logo de l'entreprise, dans public/. Remplace les initiales dans la tuile. */
+  logo?: string;
   title: string;
   /** Texte gris qui suit le titre, par exemple « — alternance ». */
   suffix?: string;
@@ -19,11 +21,14 @@ export type Education = {
   title: string;
   detail: string;
   dates: string;
+  /** Logo de l'école ou de l'organisme, dans public/. */
+  logo?: string;
 };
 
 export const jobs: Job[] = [
   {
     initials: "SV",
+    logo: "/spider-vo.jpg",
     title: "Développeur full-stack",
     suffix: "— alternance",
     company: "Spider-VO",
@@ -50,6 +55,7 @@ export const jobs: Job[] = [
   },
   {
     initials: "HB",
+    logo: "/habiteo.png",
     title: "Développeur front-end",
     suffix: "— stage 6 mois",
     company: "Habiteo",
@@ -61,6 +67,7 @@ export const jobs: Job[] = [
   },
   {
     initials: "MF",
+    logo: "/dgfip.svg",
     title: "Agent de sécurité",
     company: "Ministère des Finances",
     sector: "data center",
@@ -75,10 +82,18 @@ export const education: Education[] = [
     title: "Bac+4 Développeur web full stack",
     detail: "Cloud Campus, en alternance — diplôme obtenu avec GLHF",
     dates: "2024 — 2026",
+    logo: "/cc.png",
   },
   {
     title: "Bac+2 Développeur web full stack",
     detail: "OpenClassrooms",
     dates: "2021 — 2022",
+    logo: "/oc.png",
+  },
+  {
+    title: "Formation IA & prompt engineering",
+    detail: "Spider-VO Paris",
+    dates: "10/2025 (1 semaine)",
+    logo: "/spider-vo.jpg",
   },
 ];
