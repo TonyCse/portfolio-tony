@@ -5,7 +5,7 @@ import ShelfBook from "./ShelfBook";
 
 /* Couleurs fixes, pas thématisées : ce sont des boîtes de jeu. Hauteurs agrandies. */
 const PLATFORM: Record<Platform, { band: string; text: string; width: number; height: number }> = {
-  Switch: { band: "#D7262C", text: "#FFFFFF", width: 36, height: 420 },
+  Switch: { band: "#D7262C", text: "#FFFFFF", width: 25, height: 330 },
   PS5: { band: "#FFFFFF", text: "#121212", width: 38, height: 330 },
   PC: { band: "#121212", text: "#FFFFFF", width: 24, height: 330 },
 };
@@ -87,7 +87,14 @@ export default function GameSpine({ title, platform, body, tilted = false, image
   }
 
   const cover = front ? (
-    <Image src={front} alt={title} fill sizes={`${coverWidth}px`} className="object-cover" />
+    <span className="relative block size-full">
+      <Image src={front} alt={title} fill sizes={`${coverWidth}px`} className="object-cover" />
+      {platform === "PC" && (
+        <span className="absolute inset-x-0 top-0 flex h-9 items-center justify-center bg-[#121212] font-mono text-[13px] font-bold tracking-[0.12em] text-white">
+          PC
+        </span>
+      )}
+    </span>
   ) : (
     <span
       className="flex size-full flex-col items-center justify-center gap-2 border border-ink p-3 text-center"

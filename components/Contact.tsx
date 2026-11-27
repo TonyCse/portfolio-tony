@@ -10,7 +10,7 @@ export default function Contact() {
       </Note>
 
       <Image
-        src="/mascots/glasses.png"
+        src="/mascots/glasses.gif"
         alt=""
         width={96}
         height={96}

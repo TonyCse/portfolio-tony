@@ -12,8 +12,6 @@
   --acc: #f2b705;
   --ok: #1f9d55;
   --wip: #d98e04;
-  --pen-blue: #2f5bd9;
-  --pen-red: #d7262c;
 }
 
 .dark {
@@ -27,8 +25,6 @@
   --acc: #f2b705;
   --ok: #1f9d55;
   --wip: #d98e04;
-  --pen-blue: #7c9bff;
-  --pen-red: #ff6b6b;
 }
 
 @theme inline {
@@ -137,12 +133,6 @@ body {
     border-left: 0;
     border-right: 0;
   }
-}
-
-/* Mode « redessiner » : calque masqué jusqu'à sa révélation */
-.rd-hidden {
-  clip-path: inset(0 100% 0 0);
-  pointer-events: none;
 }
 
 /* Focus visible sur tous les éléments interactifs */
@@ -322,5 +312,107 @@ body {
 
   .bn * {
     animation: none !important;
+  }
+}
+
+
+/* Mascotte assise sur le footer (FOOTER_BUDDY_SPEC). Dimensions de data/footer-buddy.json. */
+.fb-body,
+.fb-legs {
+  position: absolute;
+  left: 0;
+  background-repeat: no-repeat;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.fb-body {
+  top: 0;
+  width: 99px;
+  height: 100px;
+  background-size: 693px 100px;
+  background-image: image-set(
+    url("/mascots/footer-buddy-body@2x.webp") type("image/webp") 2x,
+    url("/mascots/footer-buddy-body@2x.png") type("image/png") 2x
+  );
+  background-position-x: 0;
+  animation: body-typing 0.72s steps(4) infinite;
+}
+
+.fb-body.is-waving {
+  animation: body-wave 0.85s step-end 1 forwards;
+}
+
+.fb-legs {
+  top: 100px;
+  width: 99px;
+  height: 27px;
+  background-size: 396px 27px;
+  background-image: image-set(
+    url("/mascots/footer-buddy-legs@2x.webp") type("image/webp") 2x,
+    url("/mascots/footer-buddy-legs@2x.png") type("image/png") 2x
+  );
+  background-position-x: 0;
+  animation: legs-swing 0.6s steps(4) infinite;
+}
+
+/* Frappe : images 0 à 3. */
+@keyframes body-typing {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: -396px;
+  }
+}
+
+/* Coucou : un seul salut, 4, 5, 6, 5, 4, soit 170 ms par image (0,85 s). */
+@keyframes body-wave {
+  0% {
+    background-position-x: -396px;
+  }
+  20% {
+    background-position-x: -495px;
+  }
+  40% {
+    background-position-x: -594px;
+  }
+  60% {
+    background-position-x: -495px;
+  }
+  80%,
+  100% {
+    background-position-x: -396px;
+  }
+}
+
+/* Balancement des jambes : images 0 à 3. */
+@keyframes legs-swing {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: -396px;
+  }
+}
+
+/* Pause quand le footer n'est pas visible ou que l'onglet est caché. */
+.footer-buddy[data-paused="true"] .fb-body,
+.footer-buddy[data-paused="true"] .fb-legs {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-body,
+  .fb-legs {
+    animation: none !important;
+  }
+
+  .fb-body {
+    background-position-x: -396px;
+  }
+
+  .fb-legs {
+    background-position-x: 0;
   }
 }

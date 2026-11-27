@@ -1,3 +1,4 @@
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import Button from "./Button";
 import CopyEmail from "./CopyEmail";
 import Mascot from "./Mascot";
@@ -8,7 +9,7 @@ const EMAIL = "tonycseresznyak@hotmail.com";
 export default function Hero() {
   return (
     <section className="sec px-8 pb-11 max-[680px]:px-5 max-[680px]:pb-9">
-      <Note side="left" arrow="down" top={20} above>
+      <Note side="left" arrow="down" top={120} above>
         c&apos;est moi.
       </Note>
 
@@ -16,17 +17,14 @@ export default function Hero() {
         <Mascot />
         <div className="flex-[1_1_220px] self-start pb-2 min-[681px]:pt-[86px]">
           <div className="text-[40px] font-semibold leading-[1.05] tracking-[-0.03em]">Tony Cseresznyak</div>
-          <div className="mt-1 text-[15px] text-muted">
-            Développeur front-end ·{" "}
-            <span className="font-mono text-[13px]">Paris — mobile dans toute la France</span>
+          <div className="mt-1 text-[16px] text-muted">
+            Développeur Full Stack orienté Front end · mobile dans toute la France
           </div>
         </div>
       </div>
 
       <h1 className="mt-10 text-[26px] font-semibold leading-[1.15] tracking-[-0.03em] min-[681px]:text-[32px]">
-        Je construis des interfaces nettes, rapides et un peu{" "}
-        <span className="whitespace-nowrap">vivantes</span>
-        .
+        Je conçois des interfaces claires, rapides et agréables à utiliser.
       </h1>
 
       <p className="mt-6 max-w-[610px] text-[16px] leading-[1.65] text-muted">
@@ -54,9 +52,27 @@ export default function Hero() {
         </Button>
         <Button href="#projets">Voir les projets</Button>
         <Button href="#contact">Me contacter</Button>
+        <a
+          href="https://github.com/TonyCse"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="GitHub"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center hover:opacity-70"
+        >
+          <FaGithub size={22} aria-hidden="true" />
+        </a>
+        <a
+          href="https://www.linkedin.com/in/tony-cseresznyak/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="LinkedIn"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center hover:opacity-70"
+        >
+          <FaLinkedin size={22} aria-hidden="true" />
+        </a>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-3 font-mono text-[13px] text-muted">
+      <div className="mt-4 flex flex-wrap items-center gap-3 text-[16px] text-muted">
         <span>{EMAIL}</span>
         <CopyEmail email={EMAIL} />
       </div>

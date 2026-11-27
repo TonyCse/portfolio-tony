@@ -1,5 +1,20 @@
 export type MangaStyle = "ink" | "paper" | "acc" | "hatch";
 
+/** Tranche dessinée : couleurs de fond et de texte, bandeaux optionnels en haut et en bas, texte de l'éditeur. */
+export type SpineCode = {
+  bg: string;
+  text: string;
+  /** Bandeau du haut et son texte (ex. « HONEN MANGA »). */
+  band?: string;
+  bandText?: string;
+  /** Bandeau du bas et son texte (ex. l'éditeur). */
+  bottomBand?: string;
+  bottomText?: string;
+  bottomTextColor?: string;
+  /** Taille du titre vertical, en px. */
+  titleSize?: number;
+};
+
 export type Manga = {
   /** Titre affiché sur la tranche et la couverture. */
   title: string;
@@ -13,6 +28,8 @@ export type Manga = {
   style: MangaStyle;
   /** Tranche réelle, dans public/mangas/. Remplace la tranche stylisée. */
   spineImage?: string;
+  /** Tranche dessinée en code, aux couleurs de la couverture (quand il n'y a pas de tranche réelle). */
+  spineCode?: SpineCode;
   /** Couverture réelle, dans public/mangas/. */
   image?: string;
   /** Largeur / hauteur de la couverture. Sans valeur : 0,68. */
@@ -29,6 +46,16 @@ export const mangas: Manga[] = [
     height: 300,
     style: "ink",
     image: "/mangas/one-piece-62-cover.jpg",
+    spineCode: {
+      bg: "#14292E",
+      text: "#FFFFFF",
+      band: "#6CC24A",
+      bandText: "HONEN MANGA",
+      bottomBand: "#6CC24A",
+      bottomText: "Glénat",
+      bottomTextColor: "#FFFFFF",
+      titleSize: 18,
+    },
     coverRatio: 0.648,
   },
   {
@@ -58,6 +85,13 @@ export const mangas: Manga[] = [
     height: 300,
     style: "hatch",
     image: "/mangas/punpun-01-cover.jpg",
+    spineCode: {
+      bg: "#F7E23B",
+      text: "#121212",
+      bottomText: "BIG kana",
+      bottomTextColor: "#121212",
+      titleSize: 13,
+    },
     coverRatio: 0.709,
   },
   {
@@ -67,6 +101,11 @@ export const mangas: Manga[] = [
     height: 300,
     style: "ink",
     image: "/mangas/jujutsu-kaisen-04-cover.jpg",
+    spineCode: {
+      bg: "#111111",
+      text: "#FFFFFF",
+      titleSize: 13,
+    },
     coverRatio: 0.667,
   },
 ];

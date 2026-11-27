@@ -26,6 +26,7 @@ export default function MascotPet() {
     let last = performance.now();
     let raf = 0;
     let userHidden = readHidden();
+    let footerBuddyVisible = false;
 
     // Glisser : échantillons récents du pointeur, pour mesurer la vitesse au lâcher.
     let dragging = false;
@@ -52,7 +53,7 @@ export default function MascotPet() {
 
     // Affichée seulement si l'utilisateur ne l'a pas masquée et que l'onglet est visible.
     const apply = () => {
-      const on = !userHidden && !document.hidden;
+      const on = !userHidden && !document.hidden && !footerBuddyVisible;
       el.style.display = on ? "block" : "none";
       if (on && !raf) {
         last = performance.now();
@@ -115,6 +116,14 @@ export default function MascotPet() {
 
     const onVisibility = () => apply();
 
+    // Une seule mascotte à l'écran : elle s'efface quand le personnage du footer est visible.
+    const onFooterBuddy = (visible: boolean) => {
+      footerBuddyVisible = visible;
+      apply();
+    };
+    const onFooterShow = () => onFooterBuddy(true);
+    const onFooterHide = () => onFooterBuddy(false);
+
     el.style.cursor = "grab";
     render();
     apply();
@@ -126,7 +135,11 @@ export default function MascotPet() {
     window.addEventListener("resize", onResize);
     window.addEventListener(MASCOT_EVENT, onPref);
     document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("footer-buddy:visible", onFooterShow);
+    window.addEventListener("footer-buddy:hidden", onFooterHide);
     return () => {
+      window.removeEventListener("footer-buddy:visible", onFooterShow);
+      window.removeEventListener("footer-buddy:hidden", onFooterHide);
       cancelAnimationFrame(raf);
       el.removeEventListener("pointerdown", onDown);
       el.removeEventListener("pointermove", onDrag);
