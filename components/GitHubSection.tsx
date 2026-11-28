@@ -1,3 +1,4 @@
+import { FaGithub } from "react-icons/fa6";
 import { getGitHubStats, groupLanguages } from "@/lib/github";
 import Card from "./Card";
 import ContributionGraph from "./ContributionGraph";
@@ -7,10 +8,10 @@ import SectionLabel from "./SectionLabel";
 
 const LANGUAGE_COLORS: Record<string, string> = {
   JavaScript: "var(--ink)",
-  HTML: "color-mix(in srgb, var(--ink) 62%, var(--paper))",
-  TypeScript: "var(--acc)",
-  "CSS · SCSS": "color-mix(in srgb, var(--ink) 38%, var(--paper))",
-  Vue: "color-mix(in srgb, var(--ink) 20%, var(--paper))",
+  HTML: "color-mix(in srgb, var(--ink) 78%, var(--paper))",
+  TypeScript: "color-mix(in srgb, var(--ink) 58%, var(--paper))",
+  "CSS · SCSS": "color-mix(in srgb, var(--ink) 40%, var(--paper))",
+  Vue: "color-mix(in srgb, var(--ink) 24%, var(--paper))",
   autres: "var(--line)",
 };
 
@@ -39,9 +40,10 @@ export default async function GitHubSection() {
           href="https://github.com/TonyCse"
           target="_blank"
           rel="noreferrer"
-          className="py-3 font-mono text-[13px] text-muted hover:opacity-70"
+          aria-label="GitHub"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center hover:opacity-70"
         >
-          voir le profil ↗
+          <FaGithub size={22} aria-hidden="true" />
         </a>
       </div>
 

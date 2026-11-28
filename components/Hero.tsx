@@ -34,7 +34,7 @@ export default function Hero() {
       </p>
 
       <div className="mt-7 flex flex-wrap gap-2.5">
-        <Button variant="ink" href="/cv-tony-cseresznyak.pdf">
+        <Button variant="ink" href="/CV_Tony_Cseresznyak_Developpeur_Full_Stack.pdf">
           <svg
             width="16"
             height="16"

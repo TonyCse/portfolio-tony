@@ -421,3 +421,10 @@ body {
 .dark .logo-invert {
   filter: invert(1);
 }
+
+/* Bascule jour / nuit : la sphère (clip-path animé dans ThemeToggle) est la seule transition visible. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
