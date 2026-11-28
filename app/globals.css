@@ -428,3 +428,16 @@ body {
   mix-blend-mode: normal;
   animation: none;
 }
+
+/* Miniatures de projet : version claire par défaut, sombre en mode sombre. */
+.thumb-dark {
+  display: none;
+}
+
+.dark .thumb-light {
+  display: none;
+}
+
+.dark .thumb-dark {
+  display: block;
+}
