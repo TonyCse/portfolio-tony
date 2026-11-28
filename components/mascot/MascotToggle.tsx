@@ -14,7 +14,7 @@ export default function MascotToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="inline-flex min-h-11 items-center hover:opacity-70 pointer-coarse:hidden"
+      className="inline-flex items-center text-[11px] underline underline-offset-2 hover:opacity-70 pointer-coarse:hidden"
     >
       masquer / afficher la mascotte
     </button>

@@ -16,21 +16,23 @@ export default async function Footer() {
         conçu &amp; codé à la main par Tony
         <Image src="/mascots/head.png" alt="" aria-hidden="true" width={18} height={18} className="inline-block" />· {year}
       </span>
-      <span className="w-full text-[11px]">
-        mascotte inspirée de{" "}
-        <a
-          href="https://github.com/adryd325/oneko.js"
-          target="_blank"
-          rel="noreferrer"
-          className="underline underline-offset-2 hover:opacity-70"
-        >
-          oneko.js
-        </a>
-      </span>
-      <MascotToggle />
-      <a href="#top" className="inline-flex min-h-11 items-center hover:opacity-70">
+      <a href="#top" className="ml-auto inline-flex min-h-11 items-center hover:opacity-70">
         retour en haut ↑
       </a>
+      <div className="flex w-full flex-wrap items-center gap-x-4 text-[11px]">
+        <span>
+          mascotte inspirée de{" "}
+          <a
+            href="https://github.com/adryd325/oneko.js"
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-2 hover:opacity-70"
+          >
+            oneko.js
+          </a>
+        </span>
+        <MascotToggle />
+      </div>
     </footer>
   );
 }
