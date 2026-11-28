@@ -1,4 +1,4 @@
-export type Platform = "Switch" | "PS5" | "PC";
+export type Platform = "Switch" | "PS5" | "PS2" | "PC";
 
 /** Couleur du corps de la boîte : blanc, encre, hachuré, accent ou papier. */
 export type GameBody = "white" | "ink" | "hatch" | "acc" | "paper";
@@ -20,6 +20,7 @@ export type Game = {
   coverRatio?: number;
 };
 
+/* Ordre : PS5, puis Switch, PS2 et PC. */
 export const games: Game[] = [
   {
     title: "GTA VI",
@@ -49,6 +50,33 @@ export const games: Game[] = [
     coverRatio: 0.796,
   },
   {
+    title: "Clair Obscur : Expedition 33",
+    platform: "PS5",
+    body: "white",
+    image: "/games/clair-obscur-expedition-33-ps5-spine-v2.jpg",
+    front: "/games/clair-obscur-expedition-33-ps5-cover-v2.jpg",
+    spineRatio: 0.081,
+    coverRatio: 0.804,
+  },
+  {
+    title: "Horizon Zero Dawn Remastered",
+    platform: "PS5",
+    body: "white",
+    image: "/games/horizon-zero-dawn-remastered-ps5-spine-v2.jpg",
+    front: "/games/horizon-zero-dawn-remastered-ps5-cover-v2.jpg",
+    spineRatio: 0.081,
+    coverRatio: 0.804,
+  },
+  {
+    title: "Ratchet & Clank : Rift Apart",
+    platform: "PS5",
+    body: "white",
+    image: "/games/ratchet-clank-rift-apart-ps5-spine-v2.jpg",
+    front: "/games/ratchet-clank-rift-apart-ps5-cover-v2.jpg",
+    spineRatio: 0.081,
+    coverRatio: 0.802,
+  },
+  {
     title: "Pokémon Legends: Arceus",
     platform: "Switch",
     body: "white",
@@ -65,6 +93,33 @@ export const games: Game[] = [
     front: "/games/pikmin4-switch-cover.jpg",
     spineRatio: 0.076,
     coverRatio: 0.612,
+  },
+  {
+    title: "Jak and Daxter : The Precursor Legacy",
+    platform: "PS2",
+    body: "white",
+    image: "/games/jak-daxter-precursor-legacy-ps2-spine-v2.jpg",
+    front: "/games/jak-daxter-precursor-legacy-ps2-cover-v2.jpg",
+    spineRatio: 0.075,
+    coverRatio: 0.709,
+  },
+  {
+    title: "Jak II",
+    platform: "PS2",
+    body: "white",
+    image: "/games/jak-2-ps2-spine-v2.jpg",
+    front: "/games/jak-2-ps2-cover-v2.jpg",
+    spineRatio: 0.084,
+    coverRatio: 0.703,
+  },
+  {
+    title: "Jak 3",
+    platform: "PS2",
+    body: "white",
+    image: "/games/jak-3-ps2-spine-v2.jpg",
+    front: "/games/jak-3-ps2-cover-v2.jpg",
+    spineRatio: 0.075,
+    coverRatio: 0.711,
   },
   {
     title: "League of Legends",

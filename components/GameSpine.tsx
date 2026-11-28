@@ -7,6 +7,7 @@ import ShelfBook from "./ShelfBook";
 const PLATFORM: Record<Platform, { band: string; text: string; width: number; height: number }> = {
   Switch: { band: "#D7262C", text: "#FFFFFF", width: 25, height: 330 },
   PS5: { band: "#FFFFFF", text: "#121212", width: 38, height: 330 },
+  PS2: { band: "#121212", text: "#FFFFFF", width: 30, height: 330 },
   PC: { band: "#121212", text: "#FFFFFF", width: 24, height: 330 },
 };
 
