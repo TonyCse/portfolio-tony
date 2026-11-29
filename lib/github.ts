@@ -115,7 +115,8 @@ function toStats(response: Response): GitHubStats {
 
   return {
     source: "live",
-    reportDate: new Date().toISOString().slice(0, 10),
+    // Dernier jour du calendrier = jour du relevé (évite new Date(), refusé au prérendu).
+    reportDate: days[days.length - 1].date,
     publicRepos: user.repositories.totalCount,
     totalContributions: calendar.totalContributions,
     activeDays: days.filter((d) => d.count > 0).length,
