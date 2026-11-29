@@ -105,7 +105,10 @@ function ProjectCard({ project }: { project: Project }) {
 
 function ProjectRow({ project }: { project: Project }) {
   return (
-    <li className="flex flex-col gap-3 border-t border-line py-4 first:border-t-0 min-[681px]:flex-row min-[681px]:items-start min-[681px]:gap-6">
+    <li
+      data-cats={project.categories.join(" ")}
+      className="flex flex-col gap-3 border-t border-line py-4 first:border-t-0 min-[681px]:flex-row min-[681px]:items-start min-[681px]:gap-6"
+    >
       <div className="flex w-full shrink-0 flex-col gap-2.5 min-[681px]:w-[220px]">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <h3 className="font-semibold">{project.title}</h3>
@@ -146,7 +149,7 @@ export default function Projects() {
   const cards = (
     <div className="grid grid-cols-1 gap-4 min-[681px]:grid-cols-2">
       {featured && (
-        <div className="relative col-span-full">
+        <div data-cats={featured.categories.join(" ")} className="relative col-span-full">
           <Note side="right" arrow="down" top={60} inset>
             mon petit dernier.
           </Note>
@@ -154,7 +157,9 @@ export default function Projects() {
         </div>
       )}
       {others.map((project) => (
-        <ProjectCard key={project.slug} project={project} />
+        <div key={project.slug} data-cats={project.categories.join(" ")} className="flex">
+          <ProjectCard project={project} />
+        </div>
       ))}
     </div>
   );

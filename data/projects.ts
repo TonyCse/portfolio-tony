@@ -1,5 +1,8 @@
 export type ProjectStatus = "en ligne" | "en cours" | "en local" | "outil interne";
 
+/** Onglets de filtre : perso, sites clients, formation. Un projet peut être dans plusieurs onglets. */
+export type ProjectCategory = "perso" | "sites-clients" | "formation";
+
 export type ProjectLink = { label: string; href: string };
 
 export type Project = {
@@ -10,6 +13,8 @@ export type Project = {
   description: string;
   chips: string[];
   links: ProjectLink[];
+  /** Onglets dans lesquels apparaît le projet (en plus de « Tous »). */
+  categories: ProjectCategory[];
   /** Carte vedette, sur toute la largeur. */
   featured?: boolean;
   /** Vidéo de présentation dans public/ : remplace la capture, lue en boucle muette. */
@@ -27,6 +32,7 @@ export const projects: Project[] = [
       "La bibliothèque des talents tech : chaque profil est un livre rangé sur une étagère en 3D, à prendre, ouvrir et feuilleter. Tu envoies ton CV, Gemini remplit le profil.",
     chips: ["Next.js", "Three.js", "API Gemini", "Prisma"],
     links: [{ label: "site", href: "https://www.bibliotech-app.com/" }],
+    categories: ["perso"],
     featured: true,
     video: "/projets/BiblioTech_presentation.mp4",
   },
@@ -42,6 +48,7 @@ export const projects: Project[] = [
       { label: "présentation", href: "https://presentation-glhf.vercel.app/" },
       { label: "code", href: "https://github.com/TonyCse/GLHF" },
     ],
+    categories: ["perso", "formation"],
     thumb: "/projets/glhf",
   },
   {
@@ -55,6 +62,7 @@ export const projects: Project[] = [
       { label: "site", href: "https://desklib.vercel.app/" },
       { label: "code", href: "https://github.com/TonyCse/desklib" },
     ],
+    categories: [],
     thumb: "/projets/desklib",
   },
   {
@@ -65,6 +73,7 @@ export const projects: Project[] = [
       "L'appart modélisé en voxels, en 3D, et tout ce qui le fait tourner : routines, inventaire des placards et du frigo, liste de courses, dépenses et entretien.",
     chips: ["Next.js", "Three.js", "Prisma", "Web Push"],
     links: [],
+    categories: [],
     thumb: "/projets/maison",
   },
   {
@@ -75,6 +84,29 @@ export const projects: Project[] = [
       "La bibliothèque de composants réutilisables créée pour l'équipe Spider-VO : −70 % sur le temps d'intégration des sites.",
     chips: ["HTML", "CSS", "JavaScript"],
     links: [],
+    categories: ["sites-clients"],
     thumb: "/projets/page-builder",
   },
+  {
+    slug: "pokedex",
+    title: "Pokédex",
+    status: "en ligne",
+    description:
+      "La première génération en Vue.js : les 151 premiers Pokémon en grille, avec sprite, numéro et types.",
+    chips: ["Vue.js", "PokeAPI"],
+    links: [
+      { label: "site", href: "https://pokedex-tony-cseresznyak.vercel.app/" },
+      { label: "code", href: "https://github.com/TonyCse/Pokedex" },
+      { label: "démo", href: "https://www.youtube.com/watch?v=WTIMYAG9bks" },
+    ],
+    categories: ["formation"],
+  },
+];
+
+/** Libellés des onglets, dans l'ordre d'affichage. « tous » n'a pas de catégorie. */
+export const PROJECT_TABS: { id: "tous" | ProjectCategory; label: string }[] = [
+  { id: "tous", label: "Tous" },
+  { id: "perso", label: "Perso" },
+  { id: "sites-clients", label: "Sites clients" },
+  { id: "formation", label: "Formation" },
 ];

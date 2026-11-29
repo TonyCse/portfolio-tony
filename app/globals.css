@@ -49,6 +49,11 @@ html {
   background: var(--bg);
 }
 
+html.mascot-grabbed,
+html.mascot-grabbed * {
+  cursor: none !important;
+}
+
 body {
   margin: 0;
   color: var(--ink);
@@ -440,4 +445,11 @@ body {
 
 .dark .thumb-dark {
   display: block;
+}
+
+/* Filtre des projets : on masque ce qui n'appartient pas à l'onglet choisi (data-cats). */
+[data-filter="perso"] [data-cats]:not([data-cats~="perso"]),
+[data-filter="sites-clients"] [data-cats]:not([data-cats~="sites-clients"]),
+[data-filter="formation"] [data-cats]:not([data-cats~="formation"]) {
+  display: none;
 }

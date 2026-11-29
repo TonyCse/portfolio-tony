@@ -1,10 +1,14 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { PROJECT_TABS } from "@/data/projects";
 
 type View = "cartes" | "liste";
+type Tab = (typeof PROJECT_TABS)[number]["id"];
 
-/** Titre de section, puis choix entre la vue cartes (par défaut) et la vue liste. */
+/* Le filtre agit en CSS (voir globals.css, règles [data-filter]) : les éléments portent leurs onglets dans data-cats. */
+
+/** Titre de section, onglets de catégorie, puis choix entre la vue cartes (par défaut) et la vue liste. */
 export default function ProjectsView({
   header,
   cards,
@@ -15,10 +19,11 @@ export default function ProjectsView({
   list: ReactNode;
 }) {
   const [view, setView] = useState<View>("cartes");
+  const [tab, setTab] = useState<Tab>("tous");
 
   return (
     <>
-      <div className="mb-6 flex items-baseline justify-between gap-4">
+      <div className="mb-4 flex items-baseline justify-between gap-4">
         {header}
         <div role="group" aria-label="Affichage des projets" className="flex gap-1">
           <button
@@ -53,7 +58,24 @@ export default function ProjectsView({
         </div>
       </div>
 
-      {view === "cartes" ? cards : list}
+      <div role="tablist" aria-label="Filtrer les projets" className="mb-6 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[13px]">
+        {PROJECT_TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.id}
+            onClick={() => setTab(t.id)}
+            className={`min-h-11 py-3 underline-offset-4 hover:opacity-70 ${
+              tab === t.id ? "text-ink underline" : "text-muted"
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      <div data-filter={tab}>{view === "cartes" ? cards : list}</div>
     </>
   );
 }
