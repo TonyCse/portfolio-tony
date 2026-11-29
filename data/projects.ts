@@ -60,7 +60,7 @@ export const projects: Project[] = [
     chips: ["Brackets", "Abonnements", "Dashboard admin"],
     links: [{ label: "présentation", href: "https://presentation-glhf.vercel.app/" }],
     categories: ["perso"],
-    thumb: "/projets/glhf",
+    thumb: "/projets/glhf-presentation",
   },
   {
     slug: "desklib",
@@ -100,6 +100,7 @@ export const projects: Project[] = [
       { label: "boleed.fr", href: "https://boleed.fr" },
     ],
     categories: ["sites-clients"],
+    thumb: "/projets/sites-vitrines",
   },
   {
     slug: "page-builder",
@@ -121,6 +122,7 @@ export const projects: Project[] = [
     chips: ["Node.js", "Vue.js", "MySQL"],
     links: [],
     categories: ["formation"],
+    thumb: "/projets/groupomania",
   },
   {
     slug: "pokedex",
@@ -135,6 +137,7 @@ export const projects: Project[] = [
       { label: "démo", href: "https://www.youtube.com/watch?v=WTIMYAG9bks" },
     ],
     categories: ["formation"],
+    thumb: "/projets/pokedex",
   },
 ];
 
