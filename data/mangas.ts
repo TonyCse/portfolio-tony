@@ -7,6 +7,8 @@ export type SpineCode = {
   /** Bandeau du haut et son texte (ex. « HONEN MANGA »). */
   band?: string;
   bandText?: string;
+  /** Couleur du texte du bandeau du haut, pour le contraste (sans valeur : couleur du texte). */
+  bandTextColor?: string;
   /** Bandeau du bas et son texte (ex. l'éditeur). */
   bottomBand?: string;
   bottomText?: string;
@@ -50,10 +52,11 @@ export const mangas: Manga[] = [
       bg: "#14292E",
       text: "#FFFFFF",
       band: "#6CC24A",
-      bandText: "HONEN MANGA",
+      bandText: "SHONEN MANGA",
+      bandTextColor: "#121212",
       bottomBand: "#6CC24A",
       bottomText: "Glénat",
-      bottomTextColor: "#FFFFFF",
+      bottomTextColor: "#121212",
       titleSize: 18,
     },
     coverRatio: 0.648,

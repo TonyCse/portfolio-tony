@@ -93,8 +93,8 @@ export default function MangaSpine({
                 style={{ height: topH, background: c.band }}
               >
                 <span
-                  className="whitespace-nowrap text-[9px] font-bold tracking-[0.08em] text-white"
-                  style={{ writingMode: "vertical-rl", fontFamily: "var(--font-mono)" }}
+                  className="whitespace-nowrap text-[9px] font-bold tracking-[0.08em]"
+                  style={{ writingMode: "vertical-rl", fontFamily: "var(--font-mono)", color: c.bandTextColor ?? c.text }}
                 >
                   {c.bandText}
                 </span>

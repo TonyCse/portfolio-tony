@@ -50,14 +50,14 @@ export default function CopyEmail({ email }: { email: string }) {
       </button>
 
       <span className="group relative inline-flex min-h-11 items-center">
-        <span
-          tabIndex={0}
+        <button
+          type="button"
           aria-label="Astuce de copie"
           aria-describedby={hintId}
           className="inline-flex cursor-help items-center justify-center text-muted hover:text-ink"
         >
           <FaCircleInfo size={14} aria-hidden="true" />
-        </span>
+        </button>
         <span
           id={hintId}
           role="tooltip"
