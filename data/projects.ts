@@ -23,6 +23,9 @@ export type Project = {
   thumb?: string;
 };
 
+const GLHF_DESCRIPTION =
+  "Plateforme esports pour créer, gérer et rejoindre des tournois en ligne. Mon projet de fin d'études.";
+
 export const projects: Project[] = [
   {
     slug: "bibliotech",
@@ -40,15 +43,23 @@ export const projects: Project[] = [
     slug: "glhf",
     title: "GLHF",
     status: "en ligne",
-    description:
-      "Plateforme esports pour créer, gérer et rejoindre des tournois en ligne. Mon projet de fin d'études.",
+    description: GLHF_DESCRIPTION,
     chips: ["Brackets", "Abonnements", "Dashboard admin"],
     links: [
       { label: "site", href: "https://www.gl-hf.site/" },
-      { label: "présentation", href: "https://presentation-glhf.vercel.app/" },
       { label: "code", href: "https://github.com/TonyCse/GLHF" },
     ],
-    categories: ["perso", "formation"],
+    categories: ["formation"],
+    thumb: "/projets/glhf",
+  },
+  {
+    slug: "glhf-presentation",
+    title: "GLHF présentation",
+    status: "en ligne",
+    description: GLHF_DESCRIPTION,
+    chips: ["Brackets", "Abonnements", "Dashboard admin"],
+    links: [{ label: "présentation", href: "https://presentation-glhf.vercel.app/" }],
+    categories: ["perso"],
     thumb: "/projets/glhf",
   },
   {
@@ -62,7 +73,7 @@ export const projects: Project[] = [
       { label: "site", href: "https://desklib.vercel.app/" },
       { label: "code", href: "https://github.com/TonyCse/desklib" },
     ],
-    categories: [],
+    categories: ["perso"],
     thumb: "/projets/desklib",
   },
   {
@@ -73,8 +84,22 @@ export const projects: Project[] = [
       "L'appart modélisé en voxels, en 3D, et tout ce qui le fait tourner : routines, inventaire des placards et du frigo, liste de courses, dépenses et entretien.",
     chips: ["Next.js", "Three.js", "Prisma", "Web Push"],
     links: [],
-    categories: [],
+    categories: ["perso"],
     thumb: "/projets/maison",
+  },
+  {
+    slug: "sites-vitrines",
+    title: "Sites vitrines",
+    status: "en ligne",
+    description:
+      "Sites vitrines et premium animés avec GSAP, intégrés en autonomie chez Spider-VO.",
+    chips: ["HTML", "CSS", "JS", "Three.js"],
+    links: [
+      { label: "Also", href: "http://spider-vo.net/349/accueil" },
+      { label: "agencycar.fr", href: "https://agencycar.fr" },
+      { label: "boleed.fr", href: "https://boleed.fr" },
+    ],
+    categories: ["sites-clients"],
   },
   {
     slug: "page-builder",
@@ -86,6 +111,16 @@ export const projects: Project[] = [
     links: [],
     categories: ["sites-clients"],
     thumb: "/projets/page-builder",
+  },
+  {
+    slug: "groupomania",
+    title: "Groupomania",
+    status: "en local",
+    description:
+      "Réseau social d'entreprise : comptes, posts avec médias, rôle modérateur. Projet de formation OpenClassrooms.",
+    chips: ["Node.js", "Vue.js", "MySQL"],
+    links: [],
+    categories: ["formation"],
   },
   {
     slug: "pokedex",
