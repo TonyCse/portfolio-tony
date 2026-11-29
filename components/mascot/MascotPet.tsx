@@ -76,8 +76,10 @@ export default function MascotPet() {
       samples = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
       lastDragT = performance.now();
       m = startGrab(m, { x: e.clientX, y: e.clientY });
+      document.documentElement.classList.add("mascot-grabbed");
       document.body.style.userSelect = "none";
-      el.style.cursor = "grabbing";
+      // Curseur masqué pendant le clic maintenu ; il revient au relâchement (onUp).
+      el.style.cursor = "none";
     };
 
     const onDrag = (e: PointerEvent) => {
@@ -99,6 +101,7 @@ export default function MascotPet() {
       const v = span > 0 ? { x: (lastS.x - first.x) / span, y: (lastS.y - first.y) / span } : { x: 0, y: 0 };
       const movedPx = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y);
       m = release(m, v, movedPx, w, h);
+      document.documentElement.classList.remove("mascot-grabbed");
       document.body.style.userSelect = "";
       el.style.cursor = "grab";
     };
@@ -136,6 +139,7 @@ export default function MascotPet() {
       window.removeEventListener("resize", onResize);
       window.removeEventListener(MASCOT_EVENT, onPref);
       document.removeEventListener("visibilitychange", onVisibility);
+      document.documentElement.classList.remove("mascot-grabbed");
       document.body.style.userSelect = "";
     };
   }, []);
