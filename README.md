@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tony Cseresznyak
 
-## Getting Started
+Développeur full-stack junior, le front est mon terrain de jeu.
 
-First, run the development server:
+Ce dépôt, c'est mon portfolio : une seule page, en français, qui se lit comme un carnet de notes. Des annotations manuscrites, des étagères de jeux et de mangas, une mascotte qui suit le curseur.
+
+[Portfolio](https://tony-cseresznyak.vercel.app) · [CV (PDF)](public/CV_Tony_Cseresznyak_Developpeur_Full_Stack.pdf) · [LinkedIn](https://www.linkedin.com/in/tony-cseresznyak/) · [GitHub](https://github.com/TonyCse)
+
+## Ce qu'il y a sur la page
+
+- **Accueil** : qui je suis, mon CV, mes liens. Touche `C` n'importe où pour copier mon adresse.
+- **Parcours** : expériences et formations.
+- **Projets** : filtres par onglet, vue cartes ou liste, miniatures claires et sombres, agrandissement au clic.
+- **Stack** : les outils que j'utilise, avec leurs logos.
+- **Étagères** : mes jeux et mes mangas, en tranches à ouvrir.
+- **GitHub** : mes contributions sur 12 mois et mes langages.
+- **Contact** : le message arrive directement, on en parle.
+
+Le thème clair et sombre se bascule avec une sphère qui part du bouton. La mascotte se masque depuis le footer, et se prend à la souris si l'envie vous prend.
+
+## Lancer en local
+
+Il faut Node.js 20 ou plus récent.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Puis ouvre [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variables d'environnement
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copie `.env.example` en `.env.local` :
 
-## Learn More
+- `GITHUB_TOKEN` : un token GitHub en lecture seule. Sans lui, la section GitHub affiche le relevé figé dans `data/github-snapshot.ts`.
+- `SITE_URL` : l'adresse publique du site, pour les aperçus de lien.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `npm run dev` : serveur de développement
+- `npm run build` : build de production
+- `npm run start` : lance le build
+- `npm run lint` : vérification du code
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Où sont les choses
 
-## Deploy on Vercel
+- `data/` : le contenu (projets, expériences, stack, jeux, mangas). Pour ajouter un projet, c'est là.
+- `components/` : les sections de la page.
+- `components/mascot/` : la mascotte.
+- `public/` : images, miniatures, logos, CV.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+conçu par Tony
