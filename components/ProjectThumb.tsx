@@ -4,17 +4,17 @@ import Image from "next/image";
 import { useRef } from "react";
 
 /* Miniature cliquable : ouvre la capture en grand dans une fenêtre modale (<dialog>).
-   Animation d'ouverture et de fermeture en classes Tailwind (starting: pour l'entrée, open: et backdrop: pour l'état).
-   Clair ou sombre selon le thème. Échap, clic hors de l'image ou « fermer » pour sortir. */
+   Ouverture et fermeture animées en classes Tailwind (starting: pour l'entrée, open: et backdrop: pour l'état).
+   Clair ou sombre selon le thème. Échap, clic hors de l'image ou croix pour sortir. */
 
 const DIALOG =
   "m-auto w-[min(94vw,1100px)] max-w-none bg-transparent p-0 " +
-  "opacity-0 translate-y-3 scale-[0.97] " +
-  "transition-[opacity,transform,display,overlay] duration-300 ease-out transition-discrete " +
+  "opacity-0 translate-y-4 scale-[0.98] " +
+  "transition-[opacity,transform,display,overlay] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] transition-discrete " +
   "open:opacity-100 open:translate-y-0 open:scale-100 " +
-  "starting:open:opacity-0 starting:open:translate-y-3 starting:open:scale-[0.97] " +
-  "backdrop:bg-black/0 backdrop:transition-[background-color,display,overlay] backdrop:duration-300 backdrop:transition-discrete " +
-  "open:backdrop:bg-black/70 starting:open:backdrop:bg-black/0";
+  "starting:open:opacity-0 starting:open:translate-y-4 starting:open:scale-[0.98] " +
+  "backdrop:bg-black/0 backdrop:transition-[background-color,display,overlay] backdrop:duration-[450ms] backdrop:ease-out backdrop:transition-discrete " +
+  "open:backdrop:bg-black/75 starting:open:backdrop:bg-black/0";
 
 export default function ProjectThumb({ thumb, title }: { thumb: string; title: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -52,17 +52,22 @@ export default function ProjectThumb({ thumb, title }: { thumb: string; title: s
           if (e.target === e.currentTarget) e.currentTarget.close();
         }}
       >
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[10px] border border-line bg-paper">
-          <Image src={`${thumb}-light.webp`} alt={alt} fill sizes="94vw" className="thumb-light object-contain" />
-          <Image src={`${thumb}-dark.webp`} alt={alt} fill sizes="94vw" className="thumb-dark object-contain" />
+        <div className="relative">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[10px] border border-line bg-paper">
+            <Image src={`${thumb}-light.webp`} alt={alt} fill sizes="94vw" className="thumb-light object-contain" />
+            <Image src={`${thumb}-dark.webp`} alt={alt} fill sizes="94vw" className="thumb-dark object-contain" />
+          </div>
+          <button
+            type="button"
+            onClick={() => dialog.current?.close()}
+            aria-label="Fermer"
+            className="absolute -top-10 right-0 inline-flex size-8 items-center justify-center text-white/80 hover:text-white"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => dialog.current?.close()}
-          className="mt-3 ml-auto block font-mono text-[12px] text-muted underline underline-offset-4 hover:text-ink"
-        >
-          fermer
-        </button>
       </dialog>
     </>
   );
