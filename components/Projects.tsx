@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { projects, type Project } from "@/data/projects";
 import Card from "./Card";
 import Chip from "./Chip";
 import Note from "./Note";
+import ProjectThumb from "./ProjectThumb";
 import ProjectsView from "./ProjectsView";
 import SectionLabel from "./SectionLabel";
 
@@ -17,7 +17,6 @@ const STATUS_DOT: Record<Project["status"], string> = {
    sinon placeholder hachuré. */
 function Thumb({ project, featured }: { project: Project; featured: boolean }) {
   const ratio = featured ? "aspect-[21/8]" : "aspect-[16/10]";
-  const alt = `Capture de ${project.title}`;
 
   return (
     <div className={`relative ${ratio} border-b border-line`}>
@@ -34,22 +33,7 @@ function Thumb({ project, featured }: { project: Project; featured: boolean }) {
           preload="metadata"
         />
       ) : project.thumb ? (
-        <>
-          <Image
-            src={`${project.thumb}-light.webp`}
-            alt={alt}
-            fill
-            sizes="(min-width: 760px) 720px, 100vw"
-            className="thumb-light object-cover"
-          />
-          <Image
-            src={`${project.thumb}-dark.webp`}
-            alt={alt}
-            fill
-            sizes="(min-width: 760px) 720px, 100vw"
-            className="thumb-dark object-cover"
-          />
-        </>
+        <ProjectThumb thumb={project.thumb} title={project.title} />
       ) : (
         <div className="hatch flex size-full items-center justify-center font-mono text-[12px] text-muted">
           [ capture {project.title} ]
