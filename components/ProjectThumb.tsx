@@ -52,16 +52,14 @@ export default function ProjectThumb({ thumb, title }: { thumb: string; title: s
           if (e.target === e.currentTarget) e.currentTarget.close();
         }}
       >
-        <div className="relative">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[10px] border border-line bg-paper">
-            <Image src={`${thumb}-light.webp`} alt={alt} fill sizes="94vw" className="thumb-light object-contain" />
-            <Image src={`${thumb}-dark.webp`} alt={alt} fill sizes="94vw" className="thumb-dark object-contain" />
-          </div>
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[10px] border border-line bg-paper">
+          <Image src={`${thumb}-light.webp`} alt={alt} fill sizes="94vw" className="thumb-light object-contain" />
+          <Image src={`${thumb}-dark.webp`} alt={alt} fill sizes="94vw" className="thumb-dark object-contain" />
           <button
             type="button"
             onClick={() => dialog.current?.close()}
             aria-label="Fermer"
-            className="absolute -top-10 right-0 inline-flex size-8 items-center justify-center text-white/80 hover:text-white"
+            className="absolute top-3 right-3 inline-flex size-8 cursor-pointer items-center justify-center text-ink hover:opacity-70"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round">
               <path d="M6 6l12 12M18 6L6 18" />
