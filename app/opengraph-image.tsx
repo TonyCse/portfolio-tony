@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Tony Cseresznyak — Développeur front-end";
+export const alt = "Tony Cseresznyak — Développeur full-stack orienté front-end";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -26,7 +26,7 @@ export default function OpengraphImage() {
             Tony Cseresznyak
           </div>
           <div style={{ display: "flex", fontSize: 36, color: "#5E5E59" }}>
-            Développeur front-end · Paris — mobile dans toute la France
+            Développeur full-stack · orienté front-end — mobile dans toute la France
           </div>
         </div>
         <div style={{ display: "flex", width: 120, height: 8, background: "#F2B705" }} />

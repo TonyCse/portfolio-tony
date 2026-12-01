@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "next-themes";
 import MascotLoader from "@/components/mascot/MascotLoader";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const caveat = Caveat({
@@ -14,17 +15,15 @@ const caveat = Caveat({
   weight: ["500", "600"],
 });
 
-const TITLE = "Tony Cseresznyak — Développeur front-end";
+const TITLE = "Tony Cseresznyak — Développeur full-stack orienté front-end";
 const DESCRIPTION =
-  "Portfolio de Tony Cseresznyak, développeur front-end : interfaces nettes, rapides et un peu vivantes.";
-
-/* URL publique du site, utilisée pour les liens absolus (Open Graph). À définir dans les variables Vercel. */
-const SITE_URL = process.env.SITE_URL ?? "http://localhost:3000";
+  "Portfolio de Tony Cseresznyak, développeur full-stack orienté front-end (React, Next.js, TypeScript) : projets, parcours et contact. Mobile en France.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: TITLE,
+  title: { default: TITLE, template: "%s | Tony Cseresznyak" },
   description: DESCRIPTION,
+  alternates: { canonical: "/" },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
