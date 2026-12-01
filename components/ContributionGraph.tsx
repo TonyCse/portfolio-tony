@@ -51,13 +51,11 @@ export default function ContributionGraph({
         </div>
 
         <div role="img" aria-label={summary} className="mt-1.5 flex flex-col gap-[3px]">
-          {/* Une ligne = un calque du mode « redessiner » (data-layer) : une semaine par colonne. */}
           {Array.from({ length: 7 }, (_, row) => {
             const weeks = Math.ceil(days.length / 7);
             return (
               <div
                 key={row}
-                data-layer
                 className="grid grid-cols-[repeat(53,minmax(0,1fr))] gap-[3px]"
               >
                 {Array.from({ length: weeks }, (_, week) => {
