@@ -16,16 +16,16 @@ export default function Hero() {
       <div className="-mt-[66px] flex flex-wrap items-end gap-5">
         <Mascot />
         <div className="flex-[1_1_220px] self-start pb-2 min-[681px]:pt-[86px]">
-          <div className="text-[40px] font-semibold leading-[1.05] tracking-[-0.03em]">Tony Cseresznyak</div>
+          <h1 className="text-[40px] font-semibold leading-[1.05] tracking-[-0.03em]">Tony Cseresznyak</h1>
           <div className="mt-1 text-[16px] text-muted">
-            Développeur Full Stack orienté Front end · mobile dans toute la France
+            Développeur full-stack orienté front-end · mobile dans toute la France
           </div>
         </div>
       </div>
 
-      <h1 className="mt-10 text-[26px] font-semibold leading-[1.15] tracking-[-0.03em] min-[681px]:text-[32px]">
+      <p className="mt-10 text-[26px] font-semibold leading-[1.15] tracking-[-0.03em] min-[681px]:text-[32px]">
         Je conçois des interfaces claires, rapides et agréables à utiliser.
-      </h1>
+      </p>
 
       <p className="mt-6 max-w-[610px] text-[16px] leading-[1.65] text-muted">
         Développeur full-stack junior, le front est mon terrain de jeu. J&apos;aime transformer des

@@ -42,11 +42,11 @@ export default function Contact() {
           </svg>
           M&apos;écrire
         </Button>
-        <Button href="https://www.linkedin.com/in/tony-cseresznyak/" external>
-          LinkedIn ↗
+        <Button href="https://www.linkedin.com/in/tony-cseresznyak/" external ariaLabel="LinkedIn, nouvel onglet">
+          LinkedIn <span aria-hidden="true">↗</span>
         </Button>
-        <Button href="https://github.com/TonyCse" external>
-          GitHub ↗
+        <Button href="https://github.com/TonyCse" external ariaLabel="GitHub, nouvel onglet">
+          GitHub <span aria-hidden="true">↗</span>
         </Button>
       </div>
     </section>

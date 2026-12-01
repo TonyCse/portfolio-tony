@@ -77,7 +77,9 @@ function ProjectCard({ project }: { project: Project }) {
                 rel="noreferrer"
                 className="inline-flex min-h-11 items-center hover:opacity-70"
               >
-                {link.label} ↗
+                {link.label}
+                <span aria-hidden="true"> ↗</span>
+                <span className="sr-only"> ({project.title}, nouvel onglet)</span>
               </a>
             ))}
           </div>
@@ -117,7 +119,9 @@ function ProjectRow({ project }: { project: Project }) {
                 rel="noreferrer"
                 className="inline-flex min-h-11 items-center hover:opacity-70"
               >
-                {link.label} ↗
+                {link.label}
+                <span aria-hidden="true"> ↗</span>
+                <span className="sr-only"> ({project.title}, nouvel onglet)</span>
               </a>
             ))}
           </div>
