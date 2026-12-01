@@ -313,6 +313,11 @@ export function update(m: Machine, dt: number, mouse: Pos | null, moved: boolean
   };
 }
 
+/** Vrai quand la mascotte est arrivée sur le point visé (en mode balade, le point remplace le curseur). */
+export function arrived(m: Machine, p: Pos): boolean {
+  return Math.hypot(p.x + OFFSET.x - m.pos.x, p.y + OFFSET.y - m.pos.y) < REACH;
+}
+
 /** Nom de l'image à afficher pour l'état courant. */
 export function frameName(m: Machine): string {
   if (m.mode === "grab") return m.shaking ? "grab2" : "grab1";

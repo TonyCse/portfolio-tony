@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { CELL, SPRITE_SHEET, SPRITE_SRC, createMachine, dragTo, frameName, frameOf, release, startGrab, update, type Machine, type Pos } from "./mascotMachine";
+import { CELL, SPRITE_SHEET, SPRITE_SRC, arrived, createMachine, dragTo, frameName, frameOf, release, startGrab, update, type Machine, type Pos } from "./mascotMachine";
+
+/* Point d'une balade : au hasard, dans la moitié basse de l'écran (là où elle vit). */
+function randomSpot(w: number, h: number): Pos {
+  return { x: 40 + Math.random() * Math.max(0, w - 80), y: h * 0.45 + Math.random() * Math.max(0, h * 0.55 - 80) };
+}
 import { MASCOT_EVENT, readHidden } from "./mascotPrefs";
 
 /* Mascotte qui suit le curseur. Ordinateur uniquement, et pas si l'utilisateur a réduit les animations.
@@ -16,7 +21,11 @@ export default function MascotPet() {
     if (!el) return;
     const fine = window.matchMedia("(pointer: fine)").matches;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!fine || reduced) return;
+    if (reduced) return;
+    // Ordinateur : elle suit le curseur. Tactile : elle se balade seule (pauses, café, code, essoufflement).
+    const autonomous = !fine;
+    let wander: Pos | null = null;
+    let pauseLeft = 1;
 
     let w = window.innerWidth;
     let h = window.innerHeight;
@@ -44,8 +53,20 @@ export default function MascotPet() {
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      m = update(m, dt, mouse, moved, w, h);
-      moved = false;
+      if (autonomous) {
+        // Au repos sur un point, elle marque une pause de 2 à 4 s, puis repart vers un autre point.
+        if (m.mode === "idle" && (!wander || arrived(m, wander))) {
+          pauseLeft -= dt;
+          if (pauseLeft <= 0) {
+            wander = randomSpot(w, h);
+            pauseLeft = 2 + Math.random() * 2;
+          }
+        }
+        m = update(m, dt, wander, false, w, h);
+      } else {
+        m = update(m, dt, mouse, moved, w, h);
+        moved = false;
+      }
       render();
       raf = requestAnimationFrame(loop);
     };
