@@ -20,7 +20,7 @@ function Segments({ parts }: { parts: Segment[] }) {
             href={part.href}
             target="_blank"
             rel="noreferrer"
-            className="text-ink underline underline-offset-2"
+            className="text-ink underline underline-offset-2 transition-opacity hover:opacity-70"
           >
             {part.link}
           </a>

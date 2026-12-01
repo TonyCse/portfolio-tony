@@ -10,7 +10,7 @@ export default function Shelves() {
   return (
     <section id="a-cote" className="sec px-8 py-12 max-[680px]:px-5 max-[680px]:py-9">
       <div className="mb-6">
-        <SectionLabel>à côté / 02</SectionLabel>
+        <SectionLabel>à côté</SectionLabel>
       </div>
 
       <div className="relative">

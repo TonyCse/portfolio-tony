@@ -21,7 +21,7 @@ export default function Shelf({
 
   return (
     <ShelfContext.Provider value={{ active, setActive }}>
-      <Card className="px-6 pt-5 pb-2">
+      <Card className="px-6 pt-5">
         <div className="flex items-center justify-between gap-3">
           <h3 className="text-[17px] font-semibold">{title}</h3>
           <span className="font-mono text-[12px] text-muted">{meta}</span>
@@ -36,10 +36,9 @@ export default function Shelf({
 export function ShelfRow({ children }: { children: ReactNode }) {
   return (
     <div className="mt-5">
-      <div className="mt-2 flex items-end gap-[3px] overflow-x-auto overscroll-x-contain pt-3 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="mt-2 flex items-end gap-[3px] overflow-x-auto overscroll-x-contain pt-3 pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {children}
       </div>
-      <div aria-hidden="true" className="-mx-6 mt-1 h-2 rounded-full bg-ink/10" />
     </div>
   );
 }

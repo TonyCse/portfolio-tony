@@ -49,7 +49,7 @@ export const jobs: Job[] = [
       ["Performances optimisées : Lighthouse de 50 à 80."],
       [
         "Sites vitrines et premium animés avec GSAP — ",
-        { link: "Also", href: "http://spider-vo.net/349/accueil" },
+        { link: "Also", href: "https://spider-vo.net/349/accueil" },
         ", ",
         { link: "agencycar.fr", href: "https://agencycar.fr" },
         ", ",

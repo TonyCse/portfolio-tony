@@ -95,7 +95,7 @@ export const projects: Project[] = [
       "Sites vitrines et premium animés avec GSAP, intégrés en autonomie chez Spider-VO.",
     chips: ["HTML", "CSS", "JS", "Three.js"],
     links: [
-      { label: "Also", href: "http://spider-vo.net/349/accueil" },
+      { label: "Also", href: "https://spider-vo.net/349/accueil" },
       { label: "agencycar.fr", href: "https://agencycar.fr" },
       { label: "boleed.fr", href: "https://boleed.fr" },
     ],
