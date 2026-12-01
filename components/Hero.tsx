@@ -13,11 +13,11 @@ export default function Hero() {
         c&apos;est moi.
       </Note>
 
-      <div className="-mt-[66px] flex flex-wrap items-end gap-5">
+      <div className="-mt-[66px] flex flex-wrap items-end gap-5 max-[680px]:flex-nowrap max-[680px]:gap-4">
         <Mascot />
-        <div className="flex-[1_1_220px] self-start pb-2 min-[681px]:pt-[86px]">
-          <h1 className="text-[40px] font-semibold leading-[1.05] tracking-[-0.03em]">Tony Cseresznyak</h1>
-          <div className="mt-1 text-[16px] text-muted">
+        <div className="min-w-0 flex-[1_1_220px] self-start pb-2 max-[680px]:flex-1 min-[681px]:pt-[86px]">
+          <h1 className="text-[20px] font-semibold leading-[1.05] tracking-[-0.03em] min-[681px]:text-[40px]">Tony Cseresznyak</h1>
+          <div className="mt-1 text-[12px] text-muted min-[681px]:text-[16px]">
             Développeur full-stack orienté front-end · mobile dans toute la France
           </div>
         </div>
