@@ -15,7 +15,7 @@ export default function Hero() {
 
       <div className="-mt-[66px] flex flex-wrap items-end gap-5 max-[680px]:flex-col max-[680px]:items-center max-[680px]:gap-4">
         <Mascot />
-        <div className="min-w-0 flex-[1_1_220px] self-start pb-2 max-[680px]:w-full max-[680px]:self-center max-[680px]:text-center min-[681px]:pt-[86px]">
+        <div className="min-w-0 flex-[1_1_220px] self-start pb-2 max-[680px]:flex-none max-[680px]:w-full max-[680px]:self-start max-[680px]:text-left min-[681px]:pt-[86px]">
           <h1 className="text-[40px] font-semibold leading-[1.05] tracking-[-0.03em]">Tony Cseresznyak</h1>
           <div className="mt-1 text-[16px] text-muted">
             Développeur full-stack orienté front-end · mobile dans toute la France
