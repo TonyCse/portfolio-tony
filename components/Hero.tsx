@@ -23,11 +23,11 @@ export default function Hero() {
         </div>
       </div>
 
-      <p className="mt-10 text-[26px] font-semibold leading-[1.15] tracking-[-0.03em] min-[681px]:text-[32px]">
+      <p className="mt-3 text-[20px] font-semibold leading-[1.15] tracking-[-0.03em] min-[681px]:text-[22px]">
         Je conçois des interfaces claires, rapides et agréables à utiliser.
       </p>
 
-      <p className="mt-6 max-w-[610px] text-[16px] leading-[1.65] text-muted">
+      <p className="mt-3 max-w-[610px] text-[16px] leading-[1.65] text-muted">
         Développeur full-stack junior, le front est mon terrain de jeu. J&apos;aime transformer des
         idées en applications web claires, rapides et fiables, avec une attention particulière pour
         l&apos;interface et l&apos;expérience utilisateur.
