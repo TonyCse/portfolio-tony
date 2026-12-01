@@ -23,7 +23,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <p className="mt-3 text-[20px] font-semibold leading-[1.15] tracking-[-0.03em] min-[681px]:text-[22px]">
+      <p className="mt-3 text-[20px] max-[680px]:mt-0 font-semibold leading-[1.15] tracking-[-0.03em] min-[681px]:text-[22px]">
         Je conçois des interfaces claires, rapides et agréables à utiliser.
       </p>
 
