@@ -110,6 +110,7 @@ body {
   margin: 0 0 6px;
   font-family: var(--font-hand);
   font-weight: 600;
+  rotate: -2.5deg;
   font-size: 21px;
   line-height: 1.05;
   color: var(--muted);

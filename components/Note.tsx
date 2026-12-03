@@ -15,20 +15,20 @@ type NoteProps = {
 const ARROWS = {
   down: {
     viewBox: "0 0 84 46",
-    width: 84,
-    height: 46,
-    paths: ["M76 10C62 40 28 46 8 24", "M22 22L8 24L12 38"],
+    width: 60,
+    height: 33,
+    paths: ["M72 6C80 30 56 46 12 36", "M26 31L12 36L17 48"],
   },
   up: {
     viewBox: "0 0 84 46",
-    width: 84,
-    height: 46,
+    width: 60,
+    height: 33,
     paths: ["M76 36C62 6 28 0 8 22", "M22 24L8 22L12 8"],
   },
   curl: {
     viewBox: "0 0 76 36",
-    width: 76,
-    height: 36,
+    width: 54,
+    height: 26,
     paths: ["M70 8C46 34 18 34 6 16", "M20 14L6 16L10 30"],
   },
 } as const;
@@ -50,7 +50,7 @@ function Arrow({
       height={a.height}
       fill="none"
       stroke="currentColor"
-      strokeWidth={2.5}
+      strokeWidth={1.8}
       strokeLinecap="round"
       strokeLinejoin="round"
     >

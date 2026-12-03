@@ -49,7 +49,7 @@ export default function CopyEmail({ email }: { email: string }) {
         {copied ? <FaCheck size={14} aria-hidden="true" /> : <FaRegCopy size={16} aria-hidden="true" />}
       </button>
 
-      <span className="group relative inline-flex min-h-11 items-center">
+      <span className="group relative inline-flex min-h-11 items-center pointer-coarse:hidden">
         <button
           type="button"
           aria-label="Astuce de copie"
