@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { FaCheck, FaCircleInfo, FaRegCopy } from "react-icons/fa6";
 
 /* Astuce affichée au survol de l'icône d'information. */
-const HINT = "appuyez sur la touche c n'importe où sur la page pour copier mon cv";
+const HINT = "appuyez sur la touche c n'importe où sur la page pour copier mon e-mail";
 
 /** Copie l'adresse e-mail, par le bouton ou par la touche C (partout sur le site), avec une notification. */
 export default function CopyEmail({ email }: { email: string }) {
