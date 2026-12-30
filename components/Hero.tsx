@@ -3,7 +3,6 @@ import Button from "./Button";
 import CopyEmail from "./CopyEmail";
 import Mascot from "./Mascot";
 import Note from "./Note";
-import ScrambleEmail from "./ScrambleEmail";
 
 const EMAIL = "tonycseresznyak@hotmail.com";
 
@@ -74,7 +73,7 @@ export default function Hero() {
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-3 text-[16px] text-muted">
-        <ScrambleEmail />
+        <span tabIndex={0} className="blur-[5px] transition-[filter] duration-200 hover:blur-none focus:blur-none">{EMAIL}</span>
         <CopyEmail email={EMAIL} />
       </div>
     </section>
