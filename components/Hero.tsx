@@ -73,7 +73,7 @@ export default function Hero() {
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-3 text-[16px] text-muted">
-        <span tabIndex={0} className="blur-[5px] transition-[filter] duration-200 hover:blur-none focus:blur-none">{EMAIL}</span>
+        <span><span tabIndex={0} className="blur-[5px] transition-[filter] duration-200 hover:blur-none focus:blur-none">{EMAIL.split("@")[0]}</span>{"@" + EMAIL.split("@")[1]}</span>
         <CopyEmail email={EMAIL} />
       </div>
     </section>
