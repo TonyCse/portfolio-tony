@@ -73,7 +73,7 @@ export default function Hero() {
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-3 text-[16px] text-muted">
-        <span>{EMAIL}</span>
+        <span tabIndex={0} className="blur-[5px] transition-[filter] duration-200 hover:blur-none focus:blur-none">{EMAIL}</span>
         <CopyEmail email={EMAIL} />
       </div>
     </section>
